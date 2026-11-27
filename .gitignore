@@ -57,3 +57,9 @@ experiments/**/checkpoints/
 # Multi-task per-row dev predictions carry GUE sequences (licence unstated): never commit
 benchmarks/reports/multi/raw_dev/
 benchmarks/reports/multi/*/dev_predictions_*.csv
+
+# Demo recordings and renders (large binaries): never commit
+Demo Videos/
+*.mp4
+*.mov
+*.mkv
