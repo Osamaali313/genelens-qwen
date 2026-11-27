@@ -36,7 +36,7 @@
 3. [Results](#3-results)
 4. [Before and after, on sequences the model never saw](#4-before-and-after-on-sequences-the-model-never-saw)
 5. [Architecture](#5-architecture)
-6. [The product](#6-the-product)
+6. [The desktop app](#6-the-desktop-app)
 7. [Use cases and user stories](#7-use-cases-and-user-stories)
 8. [Flows](#8-flows)
 9. [Models and files](#9-models-and-files)
@@ -63,6 +63,7 @@
 | **Training** | Unsloth bf16 LoRA (r=32, 66.1M trainable of 4.09B parameters), 2 epochs on 47,072 windows, Google Colab (L4 and A100). |
 | **Tested** | 447 TypeScript tests, 97 Python tests, a 28-check engine stress suite, real-window UI, layout and failure-mode suites on the installed Windows build, and an independent security review with findings fixed. |
 | **Platforms** | Windows installer built and verified. macOS build is defined in CI and has **never been run**. The installer is unsigned. |
+| **Where things live** | **This repo (GitHub):** the desktop app, source, tests, benchmarks, evidence, installer on [Releases](https://github.com/Osamaali313/genelens-qwen/releases/tag/v0.1.0). **[Hugging Face](https://huggingface.co/OsamaAli313/genelens-qwen3-4b-promoter):** the model itself (LoRA adapters and Q5_K_M GGUF, spaced and raw) with its model card. |
 | **Mission** | This is the prototype of a pipeline for sequences longer than 2,000 bp. See the [roadmap](#14-roadmap). |
 
 ![Test MCC with 95% confidence intervals](docs/figures/fig01_test_mcc.png)
@@ -228,9 +229,33 @@ sequenceDiagram
 
 ---
 
-## 6. The product
+## 6. The desktop app
 
-![Analyze view with a scored sequence](docs/screenshots/model-loaded_analyze-result-score-1280x820.png)
+**GeneLens Desktop** is the product around the model: a private, offline Windows app. This repository holds the app, its tests and
+its source; the **model weights live on Hugging Face**.
+
+> **Connected pieces:** 🧬 [Model, adapters and GGUF on Hugging Face](https://huggingface.co/OsamaAli313/genelens-qwen3-4b-promoter) ·
+> 💻 [Windows installer on GitHub Releases](https://github.com/Osamaali313/genelens-qwen/releases/tag/v0.1.0) ·
+> 📂 source in [`desktop/`](desktop/)
+>
+> Install the app, download the GGUF **and its `.manifest.json`** from Hugging Face, then use **Models > Import**. The app verifies
+> the checksum and never downloads anything itself.
+
+| Analyze: label, score, latency | Composition: GC content and base counts |
+|---|---|
+| ![Analyze view with a scored sequence](docs/screenshots/model-loaded_analyze-result-score-1280x820.png) | ![Composition tab](docs/screenshots/model-loaded_analyze-result-composition-1280x820.png) |
+
+| Scan: any length, cost shown first | Scan result: score track and called regions |
+|---|---|
+| ![Scan view](docs/screenshots/app_scan_form_1280x646.png) | ![Scan result](docs/screenshots/scan_result.png) |
+
+| Learn: a local loop that never changes the weights | Models: checksum-verified import |
+|---|---|
+| ![Learn view](docs/screenshots/app_learn_1280x646.png) | ![Models view](docs/screenshots/models_1280x820.png) |
+
+| Benchmarks: interactive, measured charts | Privacy and scope: what it is and is not |
+|---|---|
+| ![Benchmarks view](docs/screenshots/benchmarks_1280x820_top.png) | ![Privacy and scope view](docs/screenshots/app_privacy_1280x646.png) |
 
 | View | What it does | Evidence |
 |---|---|---|
@@ -241,8 +266,6 @@ sequenceDiagram
 | **Models** | Import a GGUF, verify its SHA-256, read its manifest, switch models. The app never downloads anything. | stress suite |
 | **Benchmarks** | Interactive charts drawn from the same measured files as this README. | `bench_measured.test.ts` |
 | **About / Privacy and scope** | What the tool is, what it is not, and the network policy. | UI tests |
-
-![Scan result](docs/screenshots/scan_result.png)
 
 **Local learning loop.** The model's weights never change. The app learns from your corrections with calibration (Platt or
 isotonic), a learned head over k-mer features and a nearest-labelled-examples memory, and it **adopts a change only if it
