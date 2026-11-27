@@ -1,0 +1,103 @@
+{
+  "prompt_version": "genelens-prompt-v2-raw",
+  "args": {
+    "model": "unsloth/Qwen3-4B-Base",
+    "data": "/content/genelens/data/clean",
+    "out": "/content/run_v2_s1",
+    "epochs": 2.0,
+    "lr": 0.0002,
+    "rank": 32,
+    "alpha": 32,
+    "batch": 32,
+    "grad_accum": 1,
+    "max_len": 256,
+    "seed": 1,
+    "load_4bit": false,
+    "smoke": false,
+    "max_steps": -1,
+    "skip_base_eval": true,
+    "seq_format": "spaced"
+  },
+  "label_token_ids": {
+    "0": 15,
+    "1": 16
+  },
+  "trainable_params": 66060288,
+  "total_params": 4088528384,
+  "lora_B_abs_sum_after_training": 118168.50770187378,
+  "adapter_reload_max_abs_dz": 0.0,
+  "adapter_reload_prediction_agreement": 1.0,
+  "train_metrics": {
+    "train_runtime": 1779.6034,
+    "train_samples_per_second": 52.902,
+    "train_steps_per_second": 1.653,
+    "total_flos": 2.319628232858665e+17,
+    "train_loss": 0.40321511155808565,
+    "epoch": 2.0
+  },
+  "peak_vram_gb": 9.11,
+  "duration_s": 1918.0,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "python": "3.13.16",
+  "packages": {
+    "unsloth": "2026.11.12",
+    "unsloth_zoo": "2026.11.12",
+    "transformers": "4.57.6",
+    "trl": "0.22.2",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.50.2",
+    "torch": "2.14.1+cu130",
+    "accelerate": "1.15.0"
+  },
+  "data_sha256": {
+    "train": "73474c4f946c3a610cb78c68a138bf88bb4e14d16c9cf60ef98a4c836a75a007",
+    "dev": "6611377f94512a7fab55e588c7e7f1de730fb012b16b72b92b83f7c13eb6efb6"
+  },
+  "adapter_sha256": {
+    "adapter_model.safetensors": "391ecc16bdaefeffff824b86c1b4534c2b9e8c981c6b24c2a3c7a61511e3cc8d"
+  },
+  "results_dev": {
+    "qwen_lora_tuned": {
+      "n": 5903,
+      "mcc": 0.7134443585655097,
+      "accuracy": 0.8566830425207521,
+      "balanced_accuracy": 0.8567164461811854,
+      "macro_f1": 0.8566828409865761,
+      "f1_class0": 0.8568527918781725,
+      "f1_class1": 0.8565128900949797,
+      "precision": 0.862363387978142,
+      "recall": 0.8507412398921833,
+      "confusion": {
+        "tn": 2532,
+        "fp": 403,
+        "fn": 443,
+        "tp": 2525
+      },
+      "auroc": 0.9344638667076872,
+      "auprc": 0.9322372392327413,
+      "ci95": {
+        "mcc": [
+          0.695079086231295,
+          0.7317343742460929
+        ],
+        "macro_f1": [
+          0.8474340375836394,
+          0.8658303581695828
+        ],
+        "accuracy": [
+          0.8474377435202439,
+          0.8658309334236829
+        ],
+        "auroc": [
+          0.9283492905012926,
+          0.9405352780596665
+        ],
+        "auprc": [
+          0.9252833187779538,
+          0.9392478560019621
+        ]
+      }
+    }
+  },
+  "note": "dev results; test untouched"
+}

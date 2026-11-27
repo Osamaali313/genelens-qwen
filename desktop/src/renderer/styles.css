@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Fonts are bundled locally (SIL OFL 1.1, latin subset, from @fontsource-variable 5.3.0): the CSP forbids any
+   network font. Licences sit next to the files in assets/fonts. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* Design tokens sampled from the supplied reference screenshot (mint surfaces, emerald accent,
+   white cards inside soft mint "halo" frames, large radii, pill navigation). */
+@theme {
+  --color-mint-50: #f2fbf7;
+  --color-mint-100: #e8f8f0;
+  --color-mint-200: #d6f2e5;
+  --color-mint-300: #b6e8d1;
+  --color-halo: #dcf4e9;
+  --color-emerald-brand: #1fe3a2;
+  --color-emerald-deep: #0fb883;
+  --color-emerald-ink: #046c4c;
+  --color-ink: #0f1f1a;
+  /* 6.1:1 on white, 5.5:1 on mint-100 (WCAG AA for body text) */
+  --color-muted: #52665f;
+  --color-line: #e1eee8;
+  --color-danger: #c9302c;
+  --radius-panel: 28px;
+  --radius-card: 20px;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+::selection { background: var(--color-emerald-brand); color: #04281c; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-mint-300); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #9fdcc2; background-clip: content-box; border: 2px solid transparent; }
+
+/* Keyboard focus ring: 3.9:1 against white and mint surfaces. */
+:focus-visible { outline: 2px solid #0a8a62; outline-offset: 2px; }
+textarea:focus-visible { outline: none; }
+
+button { cursor: pointer; font: inherit; }
+button:disabled { cursor: not-allowed; }
+
+/* Surfaces. The sidebar and main panel carry the reference's soft green glow. */
+.surface-sidebar {
+  background:
+    radial-gradient(110% 38% at 78% 102%, rgba(31, 227, 162, 0.55), rgba(31, 227, 162, 0) 72%),
+    linear-gradient(180deg, #e4f6ed 0%, #e6f7ef 55%, #dcf4e8 100%);
+}
+.surface-main {
+  background:
+    radial-gradient(70% 48% at 100% 108%, rgba(31, 227, 162, 0.3), rgba(31, 227, 162, 0) 70%),
+    radial-gradient(60% 36% at 8% -6%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #e9f8f1 0%, #e3f6ed 100%);
+}
+.halo { background: rgba(207, 240, 224, 0.62); }
+.glow-brand { box-shadow: 0 6px 18px -6px rgba(15, 184, 131, 0.65); }
+
+@keyframes gl-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes gl-spin { to { transform: rotate(360deg); } }
+@keyframes gl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.anim-rise { animation: gl-rise 0.32s ease-out both; }
+.anim-spin { animation: gl-spin 0.9s linear infinite; }
+.anim-pulse { animation: gl-pulse 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

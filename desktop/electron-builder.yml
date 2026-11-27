@@ -1,0 +1,76 @@
+appId: ai.genelens.app
+productName: GeneLens
+copyright: Research use only. Not a medical device.
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - package.json
+asar: true
+extraResources:
+  - from: resources/benchmarks.json
+    to: benchmarks.json
+  - from: resources/icon.png
+    to: icon.png
+  - from: ../LICENSES
+    to: licenses
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  # No symlink privilege / Developer Mode on this build machine: skip the winCodeSign tool extraction.
+  # Unsigned build. For release, set CSC_LINK/CSC_KEY_PASSWORD or Azure Trusted Signing via env vars.
+  signAndEditExecutable: false
+  extraResources:
+    # Ship only what llama-server needs. The release also contains ~20 tool executables (rpc server, cli, bench,
+    # quantize, ...) that the app never starts: leaving them out shrinks the attack surface and the installer.
+    - from: resources/llama/win32-x64
+      to: llama/win32-x64
+      filter:
+        - "**/*"
+        - "!ggml-rpc-server.exe"
+        - "!llama.exe"
+        - "!llama-batched-bench*"
+        - "!llama-bench*"
+        - "!llama-cli*"
+        - "!llama-completion*"
+        - "!llama-connect.exe"
+        - "!llama-fit-params*"
+        - "!llama-gemma3-cli.exe"
+        - "!llama-gguf-split.exe"
+        - "!llama-imatrix.exe"
+        - "!llama-llava-cli.exe"
+        - "!llama-minicpmv-cli.exe"
+        - "!llama-mtmd-*"
+        - "!llama-perplexity*"
+        - "!llama-quantize*"
+        - "!llama-qwen2vl-cli.exe"
+        - "!llama-results.exe"
+        - "!llama-tokenize.exe"
+        - "!llama-tts.exe"
+# Disable the Electron features that let any local process run arbitrary code through the app binary.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+mac:
+  category: public.app-category.education
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  # Unsigned CI builds: electron-builder 26 no longer falls back to ad-hoc signing, so request it explicitly.
+  # For release, set CSC_LINK / CSC_KEY_PASSWORD and APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID.
+  identity: "-"
+  # Each macOS CI runner fetches only its own architecture (darwin-arm64 or darwin-x64) before building.
+  extraResources:
+    - from: resources/llama
+      to: llama

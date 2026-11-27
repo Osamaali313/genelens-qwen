@@ -1,0 +1,59 @@
+# Data: licence of GUE is not stated, so it is never committed (download scripts only)
+data/gue_prom_core_all/
+data/clean/
+data/*.parquet
+
+# Models and large artifacts: published on Hugging Face, not in git
+models/*
+!models/manifests/
+!models/MODEL_CARD.md
+*.gguf
+*.safetensors
+*.bin
+*.pt
+adapter/
+merged_16bit/
+
+# Desktop
+desktop/node_modules/
+desktop/out/
+desktop/release/
+desktop/.cache/
+desktop/resources/llama/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets and local state
+.env
+*.pem
+*.p12
+*.pfx
+.claude/
+
+# Extra GUE subsets for the adaptation study: sequences are GUE data (licence unstated); regenerate, do not commit
+benchmarks/adapt_eval/_raw/
+benchmarks/adapt_eval/*_z.csv
+benchmarks/adapt_eval/incontext/
+
+# Multi-task GUE data (27 tasks, licence unstated): regenerate with ml/multitask/download_tasks.py, never commit
+ml/multitask/data/
+
+# Per-row predictions carry the benchmark SEQUENCES (GUE, licence unstated): not committed. Hash-only versions
+# (sequence replaced by its SHA-256) are generated into benchmarks/predictions_public/ by scripts/make_public_predictions.py.
+benchmarks/predictions/
+benchmarks/reports/multi/*_predictions.csv
+experiments/**/dev_predictions*.csv
+experiments/**/gguf/*predictions*.csv
+
+# Large transfer archives and training checkpoints (hundreds of MB)
+*.tgz
+experiments/**/checkpoints_pulled/
+experiments/**/checkpoints/
+
+# Multi-task per-row dev predictions carry GUE sequences (licence unstated): never commit
+benchmarks/reports/multi/raw_dev/
+benchmarks/reports/multi/*/dev_predictions_*.csv

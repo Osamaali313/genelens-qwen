@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-11-26T23:53:18.420Z",
+  "model": "genelens-qwen3-4b-promoter-v2-spaced-Q5_K_M.gguf",
+  "promptVersion": "genelens-prompt-v2-spaced",
+  "reportedTestMcc": 0.7139,
+  "source": "dev split only",
+  "perClass": 60,
+  "preDeclared": "see script header",
+  "results": {
+    "orig": {
+      "n": 120,
+      "mcc": 0.733741080561577,
+      "accuracy": 0.8666666666666667,
+      "tp": 51,
+      "tn": 53,
+      "fp": 7,
+      "fn": 9,
+      "mccCi95": [
+        0.6013377943029549,
+        0.8501180801561576
+      ],
+      "meanP1ForLabel0": 0.19269830762052317,
+      "meanP1ForLabel1": 0.7883818061356804,
+      "fractionPredictedPositive": 0.48333333333333334
+    },
+    "shuffled": {
+      "n": 120,
+      "mcc": 0.25,
+      "accuracy": 0.6,
+      "tp": 18,
+      "tn": 54,
+      "fp": 6,
+      "fn": 42,
+      "mccCi95": [
+        0.0861460984507896,
+        0.41907903806247476
+      ],
+      "meanP1ForLabel0": 0.14567702701356247,
+      "meanP1ForLabel1": 0.32095526575432026,
+      "fractionPredictedPositive": 0.2,
+      "agreementWithOrig": 0.6333333333333333
+    },
+    "revcomp": {
+      "n": 120,
+      "mcc": 0.4299446183400112,
+      "accuracy": 0.7,
+      "tp": 31,
+      "tn": 53,
+      "fp": 7,
+      "fn": 29,
+      "mccCi95": [
+        0.2795426231258449,
+        0.5735012244843509
+      ],
+      "meanP1ForLabel0": 0.1961348269646436,
+      "meanP1ForLabel1": 0.5107064092840223,
+      "fractionPredictedPositive": 0.31666666666666665,
+      "agreementWithOrig": 0.7666666666666667
+    },
+    "n5": {
+      "n": 120,
+      "mcc": 0.6911530411463706,
+      "accuracy": 0.8416666666666667,
+      "tp": 46,
+      "tn": 55,
+      "fp": 5,
+      "fn": 14,
+      "mccCi95": [
+        0.5594827817199595,
+        0.8113480845393759
+      ],
+      "meanP1ForLabel0": 0.17934716466011377,
+      "meanP1ForLabel1": 0.742426687764983,
+      "fractionPredictedPositive": 0.425,
+      "agreementWithOrig": 0.925
+    },
+    "trim60": {
+      "n": 120,
+      "mcc": 0.45514956368175624,
+      "accuracy": 0.725,
+      "tp": 39,
+      "tn": 48,
+      "fp": 12,
+      "fn": 21,
+      "mccCi95": [
+        0.29262540838011597,
+        0.6030226891555273
+      ],
+      "meanP1ForLabel0": 0.24915651803099467,
+      "meanP1ForLabel1": 0.6175150525793252,
+      "fractionPredictedPositive": 0.425,
+      "agreementWithOrig": 0.7416666666666667
+    }
+  },
+  "checks": [
+    {
+      "name": "orig: MCC on this subset is within 0.10 of the reported test MCC (0.7139)",
+      "ok": true,
+      "detail": "mcc=0.734"
+    },
+    {
+      "name": "shuffled: MCC collapses below 0.40 when base order is destroyed",
+      "ok": true,
+      "detail": "mcc=0.250 (orig 0.734)"
+    }
+  ],
+  "passed": true
+}

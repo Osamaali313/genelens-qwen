@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-11-27T01:18:25.272Z",
+  "model": "genelens-qwen3-4b-promoter-v2-spaced-Q5_K_M.gguf",
+  "electron": "45.5.0",
+  "platform": "win32-x64",
+  "results": [
+    {
+      "name": "engine reaches ready with the tuned model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "renderer has no Node access",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preload exposes only the typed API",
+      "ok": true,
+      "detail": "adaptActivate,adaptCancel,adaptDeleteProfile,adaptExportMemory,adaptExportProfile,adaptImportLabels,adaptImportProfile,adaptLoadData,adaptLog,adaptOpenLabelFile,adaptOptimize,adaptSetSettings,adaptState,adaptSubmitFeedback,adaptWipe,appInfo,benchmarks,cancelBatch,engineStatus,exportResults,importModel,listModels,onAdaptProgress,onAdaptStateChange,onBatchProgress,openFasta,runBatch,score,selectModel,startEngine,stopEngine"
+    },
+    {
+      "name": "renderer cannot reach the internet",
+      "ok": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "UI returns a model score in [0,1]",
+      "ok": true,
+      "detail": "ui p1=0.0061"
+    },
+    {
+      "name": "UI score agrees with the HF model (|dp| < 0.2)",
+      "ok": true,
+      "detail": "ui=0.0061 hf=0.0046 label=0"
+    },
+    {
+      "name": "deterministic GC content is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "71 bp input is flagged out of distribution",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid characters are rejected with an alert",
+      "ok": true,
+      "detail": "contains characters other than A, C, G, T, N (U)"
+    },
+    {
+      "name": "batch scores every FASTA record",
+      "ok": true,
+      "detail": "rows=3 scores=0.0061,0.8779,0.9962"
+    }
+  ],
+  "passed": true
+}

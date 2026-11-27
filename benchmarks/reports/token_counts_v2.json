@@ -1,0 +1,241 @@
+{
+ "tokenizer": "experiments/finetuning/run_v2_spaced/adapter/tokenizer.json",
+ "set": "data/clean/dev.csv",
+ "n": 5903,
+ "formats": {
+  "raw": {
+   "promptVersion": "genelens-prompt-v2-raw",
+   "templateTokens": 40,
+   "promptTokens": {
+    "min": 67,
+    "median": 77,
+    "mean": 76.6842,
+    "max": 84
+   },
+   "dnaTokens": {
+    "min": 27,
+    "median": 37,
+    "mean": 36.6842,
+    "max": 44
+   },
+   "basesPerDnaToken": 1.9082,
+   "promptTokenHistogram": [
+    [
+     67,
+     1
+    ],
+    [
+     68,
+     2
+    ],
+    [
+     69,
+     3
+    ],
+    [
+     70,
+     3
+    ],
+    [
+     71,
+     11
+    ],
+    [
+     72,
+     36
+    ],
+    [
+     73,
+     130
+    ],
+    [
+     74,
+     404
+    ],
+    [
+     75,
+     798
+    ],
+    [
+     76,
+     1275
+    ],
+    [
+     77,
+     1355
+    ],
+    [
+     78,
+     1038
+    ],
+    [
+     79,
+     602
+    ],
+    [
+     80,
+     179
+    ],
+    [
+     81,
+     56
+    ],
+    [
+     82,
+     6
+    ],
+    [
+     83,
+     3
+    ],
+    [
+     84,
+     1
+    ]
+   ]
+  },
+  "spaced": {
+   "promptVersion": "genelens-prompt-v2-spaced",
+   "templateTokens": 40,
+   "promptTokens": {
+    "min": 110,
+    "median": 110,
+    "mean": 110.0,
+    "max": 110
+   },
+   "dnaTokens": {
+    "min": 70,
+    "median": 70,
+    "mean": 70.0,
+    "max": 70
+   },
+   "basesPerDnaToken": 1.0,
+   "promptTokenHistogram": [
+    [
+     110,
+     5903
+    ]
+   ]
+  }
+ },
+ "example": {
+  "raw": {
+   "promptTokens": 75,
+   "dnaPieces": [
+    "GG",
+    "CG",
+    "CG",
+    "CC",
+    "CG",
+    "GCC",
+    "CG",
+    "G",
+    "CG",
+    "CC",
+    "CT",
+    "ATA",
+    "AA",
+    "AG",
+    "G",
+    "CG",
+    "CG",
+    "GG",
+    "CC",
+    "GG",
+    "CG",
+    "CG",
+    "GG",
+    "CC",
+    "CG",
+    "CG",
+    "CG",
+    "GG",
+    "GCC",
+    "CG",
+    "GG",
+    "CG",
+    "CG",
+    "CG",
+    "C"
+   ]
+  },
+  "spaced": {
+   "promptTokens": 110,
+   "dnaPieces": [
+    "G",
+    "G",
+    "C",
+    "G",
+    "C",
+    "G",
+    "C",
+    "C",
+    "C",
+    "G",
+    "G",
+    "C",
+    "C",
+    "C",
+    "G",
+    "G",
+    "C",
+    "G",
+    "C",
+    "C",
+    "C",
+    "T",
+    "A",
+    "T",
+    "A",
+    "A",
+    "A",
+    "A",
+    "G",
+    "G",
+    "C",
+    "G",
+    "C",
+    "G",
+    "G",
+    "G",
+    "C",
+    "C",
+    "G",
+    "G",
+    "C",
+    "G",
+    "C",
+    "G",
+    "G",
+    "G",
+    "C",
+    "C",
+    "C",
+    "G",
+    "C",
+    "G",
+    "C",
+    "G",
+    "G",
+    "G",
+    "G",
+    "C",
+    "C",
+    "C",
+    "G",
+    "G",
+    "G",
+    "C",
+    "G",
+    "C",
+    "G",
+    "C",
+    "G",
+    "C"
+   ]
+  }
+ },
+ "ratioSpacedOverRawMean": 1.4345,
+ "exampleWindow": "GGCGCGCCCGGCCCGGCGCCCTATAAAAGGCGCGGGCCGGCGCGGGCCCGCGCGGGGCCCGGGCGCGCGC",
+ "note": "Counted with the `tokenizers` package on the Qwen3 tokenizer.json saved with the v2 adapter; special tokens not added. Raw DNA is cut by byte-pair merges into pieces of 1-3 bases whose boundaries depend on the sequence; spaced DNA is one token per base. Hypothesis (no ablation was run): one stable token per base is easier to learn from."
+}

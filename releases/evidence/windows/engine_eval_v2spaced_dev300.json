@@ -1,0 +1,42 @@
+{
+  "model": "genelens-qwen3-4b-promoter-v2-spaced-Q5_K_M.gguf",
+  "modelSha256": "7a74b48ad784b129de5616b399591d0836bdec7740c203e34e1fa3a49e698038",
+  "promptVersion": "genelens-prompt-v2-spaced",
+  "labelTokenIds": {
+    "0": [
+      15
+    ],
+    "1": [
+      16
+    ]
+  },
+  "n": 300,
+  "sample": "stratified",
+  "positives": 150,
+  "platform": "win32-x64",
+  "threads": 4,
+  "concurrency": 2,
+  "mcc": 0.7000155560740933,
+  "accuracy": 0.85,
+  "agreementWithHf": 0.9866666666666667,
+  "hfMccOnSubset": 0.6737077194247207,
+  "zPearsonWithHf": 0.9995396494973169,
+  "maxAbsDzVsHf": 0.41122438862853583,
+  "meanAbsDzVsHf": 0.11570442334575991,
+  "hfPredictions": "experiments/finetuning/run_v2_spaced/dev_predictions_tuned.csv",
+  "promptTokens": {
+    "min": 110,
+    "median": 110,
+    "max": 110
+  },
+  "truncatedRequests": 0,
+  "msPerSeq": 3817,
+  "msPerSeqExact": 3817.0635289999996,
+  "latencyMs": {
+    "median": 7365,
+    "mean": 7622,
+    "p95": 8823
+  },
+  "note": "dev rows only; CPU inference on a shared machine; msPerSeq = wall time / N at the given concurrency (the app runs 2 slots)",
+  "generatedAt": "2026-11-26T22:49:16.401Z"
+}

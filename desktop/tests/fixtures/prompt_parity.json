@@ -1,0 +1,21 @@
+{
+  "promptVersion": "genelens-prompt-v2-raw",
+  "cases": [
+    {
+      "sequence": "ACGT",
+      "prompt": "Task: classify a 70 bp human DNA sequence. 1 = core promoter, 0 = not a core promoter.\nResearch use only; not a medical diagnosis.\nSequence: ACGT\nLabel:"
+    },
+    {
+      "sequence": "GGCGCGCCCGGCCCGGCGCCCTATAAAAGGCGCGGGCCGGCGCGGGCCCGCGCGGGGCCCGGGCGCGCGC",
+      "prompt": "Task: classify a 70 bp human DNA sequence. 1 = core promoter, 0 = not a core promoter.\nResearch use only; not a medical diagnosis.\nSequence: GGCGCGCCCGGCCCGGCGCCCTATAAAAGGCGCGGGCCGGCGCGGGCCCGCGCGGGGCCCGGGCGCGCGC\nLabel:"
+    },
+    {
+      "sequence": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "prompt": "Task: classify a 70 bp human DNA sequence. 1 = core promoter, 0 = not a core promoter.\nResearch use only; not a medical diagnosis.\nSequence: NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\nLabel:"
+    },
+    {
+      "sequence": "AAAAA$&CCC",
+      "prompt": "Task: classify a 70 bp human DNA sequence. 1 = core promoter, 0 = not a core promoter.\nResearch use only; not a medical diagnosis.\nSequence: AAAAA$&CCC\nLabel:"
+    }
+  ]
+}

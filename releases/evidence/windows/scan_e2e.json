@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-11-26T21:56:25.888Z",
+  "model": "genelens-qwen3-4b-promoter-Q5_K_M.gguf",
+  "electron": "45.5.0",
+  "platform": "win32-x64",
+  "measured": {
+    "resumedWindows": 49,
+    "resumeMsPerWindowWall": 5037,
+    "firstRunWindowsBeforeCancel": 10,
+    "totalWallSecondsIncludingPause": "284.6",
+    "devWindowsCalledCorrectly": "25/30 (threshold 0.5, label from dev.csv)",
+    "prepare100kWindowsMs": 1243,
+    "rendererRoundTripMsWith100kPrepared": 2
+  },
+  "results": [
+    {
+      "name": "engine reaches ready with the tuned model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Scan sits between Batch and Learn in the navigation",
+      "ok": true,
+      "detail": "Analyze,Batch,Scan,Learn,Models,Benchmarks"
+    },
+    {
+      "name": "Analyze empty state shows the Why GeneLens scorecard with the exact zero-shot label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Scan empty state: honesty banner with measured numbers, reverse-complement cost note, positioning",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fast screen is offered, off by default, with its caveats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2,100 bp in Analyze keeps the existing limit message",
+      "ok": true,
+      "detail": "longer than 2000 bp (no silent truncation) The single-analysis path stops at that length, "
+    },
+    {
+      "name": "...and offers the Scan button instead of a dead end",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a multi-FASTA with a long record offers Scan (or Batch anyway) instead of silently skipping it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the button opens Scan with the sequence prefilled: 59 windows, a time range, the formula",
+      "ok": true,
+      "detail": "Predicted time\n2.8 min to 4.7 min"
+    },
+    {
+      "name": "progress shows scored/total, a measured speed and an ETA while running",
+      "ok": true,
+      "detail": "Scored 6 / 59 Speed 3.48 s per window Time left about 3.1 min Skipped / errors 0 N, 0 prefilter, 0 errors"
+    },
+    {
+      "name": "Benchmarks shows the Why GeneLens scorecard at the top",
+      "ok": true,
+      "detail": "scorecard at 325, first chart at 2226"
+    },
+    {
+      "name": "the scan keeps running while another tab is open (progress advanced, state survived)",
+      "ok": true,
+      "detail": "6 -> 8"
+    },
+    {
+      "name": "cancel pauses the scan with scored windows kept and a Resume button",
+      "ok": true,
+      "detail": "10/59 scored"
+    },
+    {
+      "name": "nothing is scored after cancel (the engine stopped taking work)",
+      "ok": true,
+      "detail": "10 -> 10"
+    },
+    {
+      "name": "resume finishes the scan: 59 of 59 windows scored, none skipped, none errored",
+      "ok": true,
+      "detail": "Scored 59 / 59 Speed 6.04 s per window Time left none Skipped / errors 0 N, 0 prefilter, 0 errors"
+    },
+    {
+      "name": "results show the regions table, the track with a data-table toggle and the threshold slider",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "per-window CSV: header + 59 rows, all scored, 1-based and 0-based coordinates",
+      "ok": true,
+      "detail": "59 rows"
+    },
+    {
+      "name": "the scan's score for each of the 30 dev windows agrees with the HF model (max |dp| < 0.2)",
+      "ok": true,
+      "detail": "max |dp| = 0.0468"
+    },
+    {
+      "name": "BED is well formed (6 columns, 0-based half-open, inside the sequence) and equals an independent recomputation from the CSV",
+      "ok": true,
+      "detail": "6 regions; first: Sequence 140 210 GeneLens_region_1 991 +"
+    },
+    {
+      "name": "bedGraph is non-overlapping, ordered and inside the sequence",
+      "ok": true,
+      "detail": "42 intervals"
+    },
+    {
+      "name": "regions CSV has both coordinate systems",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the regions table lists the called regions",
+      "ok": true,
+      "detail": "6 rows"
+    },
+    {
+      "name": "the threshold slider re-calls regions live (0.99 gives no more regions than 0.50)",
+      "ok": true,
+      "detail": "0.99: 3, 0.50: 6"
+    },
+    {
+      "name": "the track is keyboard accessible: arrows move a cursor and announce position, scores and GC",
+      "ok": true,
+      "detail": "Position 1,073. forward (+) score (max of covering windows): 0.0579. GC content (mean of covering windows): 44.3%"
+    },
+    {
+      "name": "keyboard zoom narrows the viewed range",
+      "ok": true,
+      "detail": "Viewing 805 to 1,329 of 2,100 bp"
+    },
+    {
+      "name": "Show data table reveals the windows as a table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a sequence shorter than 70 bp gets one clear refusal (no crash, nothing to start)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reverse-complement pass is explicit and doubles the windows (2 windows x 2 strands = 4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "both strands were scored separately and the reverse-strand rows are marked '-'",
+      "ok": true,
+      "detail": "+:0.471060 +:0.991252 -:0.407181 -:0.980390"
+    },
+    {
+      "name": "the reverse-complement bedGraph export is offered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "with the Fast screen on, skipped windows are counted before the scan and shown as skipped by prefilter",
+      "ok": true,
+      "detail": "skipped 7 of 19"
+    },
+    {
+      "name": "exports mark prefilter-skipped windows explicitly (empty model score, prefilter score kept), never a score of 0",
+      "ok": true,
+      "detail": "7 skipped_prefilter rows"
+    },
+    {
+      "name": "the track legend names the skipped bases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a 3.5 Mbp input (100,000 windows) is prepared in the real window and stopped by the cap with an explicit message",
+      "ok": true,
+      "detail": "prepared in 1243 ms"
+    },
+    {
+      "name": "the renderer stays responsive with 100,000 windows prepared",
+      "ok": true,
+      "detail": "2 ms round trip"
+    },
+    {
+      "name": "raising the cap needs an explicit confirmation step",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Scan at 980x640: no document overflow, no horizontal overflow in the scroll area, header/sidebar/main not clipped",
+      "ok": true,
+      "detail": "{\"vw\":967,\"vh\":578,\"scrollW\":967,\"scrollH\":578,\"innerOverflowX\":0,\"clipped\":[]}"
+    },
+    {
+      "name": "no uncaught page errors during the whole run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": true
+}

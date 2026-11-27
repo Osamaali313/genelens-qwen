@@ -1,0 +1,51 @@
+{
+  "dataset": "leannmlindsey/GUE",
+  "subset": "GUE/prom_core_all",
+  "mirror_revision": "240df51a2cd2c0fb1d88efffaf86e8d1e477f932",
+  "original_benchmark": "https://github.com/MAGICS-LAB/DNABERT_2 (GUE)",
+  "raw_files": {
+    "train": {
+      "rows": 47356,
+      "sha256": "74bfa02bdf23995915b13500112ee92c241a688c4a04b16a9c7ee9aba4c26fd6",
+      "path": "data/gue_prom_core_all/train.csv"
+    },
+    "dev": {
+      "rows": 5920,
+      "sha256": "1218d0828cf5bb6de3a4f281a6b5814746f1fa5572e8478bbe5eb49930367c90",
+      "path": "data/gue_prom_core_all/dev.csv"
+    },
+    "test": {
+      "rows": 5920,
+      "sha256": "c8948bbae0f45411ab19f340d79288f2fe564465ae21336524a63e5912ae43b4",
+      "path": "data/gue_prom_core_all/test.csv"
+    }
+  },
+  "cleaning": {
+    "train": {
+      "input_rows": 47356,
+      "invalid_character_rows": 0,
+      "conflicting_label_sequences": 40,
+      "within_split_duplicates_removed": 108,
+      "output_rows": 47168,
+      "dropped_overlapping_dev_or_test": 96
+    },
+    "dev": {
+      "input_rows": 5920,
+      "invalid_character_rows": 0,
+      "conflicting_label_sequences": 3,
+      "within_split_duplicates_removed": 3,
+      "output_rows": 5911,
+      "dropped_overlapping_test": 8
+    },
+    "test": {
+      "input_rows": 5920,
+      "invalid_character_rows": 0,
+      "conflicting_label_sequences": 1,
+      "within_split_duplicates_removed": 3,
+      "output_rows": 5920,
+      "note": "report only: test kept verbatim; rows that cleaning would drop: 5"
+    }
+  },
+  "license": "NOT STATED on the mirror or in the DNABERT-2 repo; do not redistribute data. Ship download scripts only and cite DNABERT-2 + EPDnew.",
+  "ambiguous_nucleotide_policy": "ACGT only expected; any N is retained, other chars rejected"
+}

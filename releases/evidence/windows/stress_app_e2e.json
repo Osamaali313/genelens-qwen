@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-11-26T20:54:22.625Z",
+  "model": "genelens-qwen3-4b-promoter-Q5_K_M.gguf",
+  "electron": "45.5.0",
+  "platform": "win32-x64",
+  "results": [
+    {
+      "name": "engine reaches ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CSP meta tag is present with connect-src 'none'",
+      "ok": true,
+      "detail": "default-src 'self'; script-src 'self'; style-src 'self' 'uns"
+    },
+    {
+      "name": "CSP script-src is strict: 'self' only, no 'unsafe-eval' and no 'unsafe-inline'",
+      "ok": true,
+      "detail": "script-src 'self'"
+    },
+    {
+      "name": "an injected inline script does not run (CSP enforced on this file:// page)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "renderer cannot even reach loopback (fetch to 127.0.0.1 blocked)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "6 hostile inputs (script tags, SQL, path traversal, control chars, formulas, emoji): UI responsive, nothing injected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "5 MB pasted sequence is rejected quickly with an alert (no freeze)",
+      "ok": true,
+      "detail": "1829 ms"
+    },
+    {
+      "name": "6,000-record paste is loaded as 5,000 with an explicit truncation notice",
+      "ok": true,
+      "detail": "5000 sequences loaded; 0 invalid. The input has more than 5000 records: only the first 5000 were loaded, split (3912 ms)"
+    },
+    {
+      "name": "UI remains responsive with 5,000 rows loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cancelling a 40-sequence batch stops it before completion",
+      "ok": true,
+      "detail": "scored=4/40"
+    },
+    {
+      "name": "no further rows are scored after cancellation settles",
+      "ok": true,
+      "detail": "4 -> 4"
+    },
+    {
+      "name": "engine still scores correctly after a cancelled batch",
+      "ok": true,
+      "detail": "p1=0.4844"
+    },
+    {
+      "name": "6 concurrent engine starts leave exactly one llama-server child",
+      "ok": true,
+      "detail": "before=1 after=1 states=ready,ready,ready,ready,ready,ready"
+    },
+    {
+      "name": "engine works after the start storm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scoring after the engine was killed fails fast with an error (no hang)",
+      "ok": true,
+      "detail": "7 ms"
+    },
+    {
+      "name": "UI shows 'Engine error' after the crash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "engine restarts after a crash",
+      "ok": true,
+      "detail": "ready: model loaded"
+    },
+    {
+      "name": "scoring works again after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "still exactly one llama-server child after the crash cycle",
+      "ok": true,
+      "detail": "n=1"
+    },
+    {
+      "name": "no TCP connection from the app tree to any non-loopback address",
+      "ok": true,
+      "detail": "5 sockets, all loopback"
+    },
+    {
+      "name": "all listening sockets are on 127.0.0.1",
+      "ok": true,
+      "detail": "127.0.0.1:9344,127.0.0.1:56994"
+    },
+    {
+      "name": "no UDP sockets bound beyond loopback by the app tree (no mDNS/QUIC/WebRTC)",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "total app-tree memory did not balloon (< +30% vs before the batch tests)",
+      "ok": true,
+      "detail": "5139 MB -> 4716 MB"
+    },
+    {
+      "name": "closing the window stops the app and leaves no llama-server process",
+      "ok": true,
+      "detail": "remaining=0"
+    }
+  ],
+  "passed": true
+}

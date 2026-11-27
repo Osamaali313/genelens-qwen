@@ -1,0 +1,17 @@
+{
+  "time": "2026-11-25T22:49:51.680Z",
+  "platform": "win32",
+  "arch": "x64",
+  "engine": {
+    "state": "ready",
+    "modelId": "b139949c5bd74937",
+    "detail": "model loaded"
+  },
+  "score": {
+    "p1": 0.032057355731084695,
+    "label": 0,
+    "ms": 1304
+  },
+  "repeatIdentical": true,
+  "exitCode": 0
+}

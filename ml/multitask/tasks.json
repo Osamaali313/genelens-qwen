@@ -1,0 +1,2441 @@
+{
+ "prompt_version": "genelens-prompt-v3-multitask",
+ "prompt_template": "Task: {description}\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+ "answer_token_ids": {
+  "0": 15,
+  "1": 16,
+  "2": 17
+ },
+ "answer_protocol": "next token after 'Label:' is the digit; score = logits over the task's n_classes digit tokens (ids 15,16,17); prediction = argmax; binary tasks use ids 15,16 only.",
+ "tokenizer": "Qwen3 (unsloth/Qwen3-4B-Base)",
+ "dataset": {
+  "repo": "leannmlindsey/GUE",
+  "revision": "240df51a2cd2c0fb1d88efffaf86e8d1e477f932",
+  "licence_note": "GUE licence unstated: raw data must not be redistributed"
+ },
+ "notes": [
+  "Published numbers: DNABERT-2 paper Table 6 (appendix), mean of 3 seeds, printed on a 0-100 scale. Table 9 of the same paper prints DIFFERENT DNABERT-2 values for human/mouse TF tasks; Table 6 is used.",
+  "Genuine comparison caveat: published numbers use GUE test splits with their own seeds/training; GeneLens-Multi trains one shared adapter on capped, leakage-filtered subsets."
+ ],
+ "tasks": [
+  {
+   "id": "prom_core_all",
+   "name": "Human core promoter (all)",
+   "gue_source": "GUE/prom_core_all",
+   "group": "promoter",
+   "expected_length_bp": 70,
+   "n_classes": 2,
+   "labels": {
+    "0": "not a core promoter",
+    "1": "core promoter"
+   },
+   "description": "classify a 70 bp human DNA sequence. 1 = core promoter, 0 = not a core promoter.",
+   "prompt_template": "Task: classify a 70 bp human DNA sequence. 1 = core promoter, 0 = not a core promoter.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 47356,
+    "train_pool_after_leakage_removal": 28744,
+    "dev": 5903,
+    "test": 5920
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 14943,
+     "1": 13801
+    },
+    "dev": {
+     "0": 2935,
+     "1": 2968
+    },
+    "test": {
+     "0": 2952,
+     "1": 2968
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'prom_core_all'",
+    "values": {
+     "DNABERT_3mer": 70.92,
+     "NT_500M_human": 63.45,
+     "NT_500M_1000g": 66.7,
+     "NT_2500M_1000g": 67.39,
+     "NT_2500M_multi": 70.33,
+     "DNABERT2": 69.37,
+     "DNABERT2_further_pretrained": 67.5
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Original GeneLens task; this description is byte-identical to the single-task prompt v2.",
+    "GUE core-promoter windows are -34..+35 bp around the TSS (per the DNABERT paper lineage); not re-verified here."
+   ],
+   "raw_sha256": {
+    "train": "74bfa02bdf23995915b13500112ee92c241a688c4a04b16a9c7ee9aba4c26fd6",
+    "dev": "1218d0828cf5bb6de3a4f281a6b5814746f1fa5572e8478bbe5eb49930367c90",
+    "test": "c8948bbae0f45411ab19f340d79288f2fe564465ae21336524a63e5912ae43b4"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 28744,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.6532983526839773,
+     "mcc_ci95": [
+      0.6336150983519514,
+      0.6722348353878435
+     ],
+     "kmer_baseline_mcc": 0.5344613333511052,
+     "published_dnabert2_mcc": 0.6937000000000001
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.98,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "prom_core_tata",
+   "name": "Human core promoter (TATA-box)",
+   "gue_source": "GUE/prom_core_tata",
+   "group": "promoter",
+   "expected_length_bp": 70,
+   "n_classes": 2,
+   "labels": {
+    "0": "not a core promoter",
+    "1": "TATA-box core promoter"
+   },
+   "description": "classify a 70 bp human DNA sequence. 1 = core promoter containing a TATA box, 0 = not a core promoter.",
+   "prompt_template": "Task: classify a 70 bp human DNA sequence. 1 = core promoter containing a TATA box, 0 = not a core promoter.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 4904,
+    "train_pool_after_leakage_removal": 2918,
+    "dev": 611,
+    "test": 613
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 1459,
+     "1": 1459
+    },
+    "dev": {
+     "0": 304,
+     "1": 307
+    },
+    "test": {
+     "0": 304,
+     "1": 309
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'prom_core_tata'",
+    "values": {
+     "DNABERT_3mer": 78.15,
+     "NT_500M_human": 71.34,
+     "NT_500M_1000g": 73.52,
+     "NT_2500M_1000g": 69.66,
+     "NT_2500M_multi": 72.97,
+     "DNABERT2": 74.17,
+     "DNABERT2_further_pretrained": 76.18
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Small task (4,904 train rows). Rows are a subset of prom_core_all positives in GUE."
+   ],
+   "raw_sha256": {
+    "train": "199b6cd02bf506d534dbf02d4e929d9a085589b17a0a6860a060ed037add1f25",
+    "dev": "2802849649cd36d2c3a79fbae9b5974019d36d345f894a3bd0eec04ff09a598c",
+    "test": "7fd1ddc64cce21a511fa97082139f90491647f3348f90610615d0df7295b0e67"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 2918,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.7782611258285468,
+     "mcc_ci95": [
+      0.7261216697830257,
+      0.8258550188359071
+     ],
+     "kmer_baseline_mcc": 0.4435536782332008,
+     "published_dnabert2_mcc": 0.7417
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.99,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "prom_core_notata",
+   "name": "Human core promoter (no TATA)",
+   "gue_source": "GUE/prom_core_notata",
+   "group": "promoter",
+   "expected_length_bp": 70,
+   "n_classes": 2,
+   "labels": {
+    "0": "not a core promoter",
+    "1": "non-TATA core promoter"
+   },
+   "description": "classify a 70 bp human DNA sequence. 1 = core promoter without a TATA box, 0 = not a core promoter.",
+   "prompt_template": "Task: classify a 70 bp human DNA sequence. 1 = core promoter without a TATA box, 0 = not a core promoter.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 42452,
+    "train_pool_after_leakage_removal": 25826,
+    "dev": 5304,
+    "test": 5307
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 13484,
+     "1": 12342
+    },
+    "dev": {
+     "0": 2601,
+     "1": 2703
+    },
+    "test": {
+     "0": 2648,
+     "1": 2659
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'prom_core_notata'",
+    "values": {
+     "DNABERT_3mer": 69.82,
+     "NT_500M_human": 64.82,
+     "NT_500M_1000g": 67.17,
+     "NT_2500M_1000g": 67.46,
+     "NT_2500M_multi": 71.58,
+     "DNABERT2": 68.04,
+     "DNABERT2_further_pretrained": 69.53
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Rows are a subset of prom_core_all positives in GUE."
+   ],
+   "raw_sha256": {
+    "train": "9c1d494d5b2bee344ff10a3990e3880c530a360f0192ea2e4830b80330aecf9d",
+    "dev": "e1cdaebfad793be6d1c471156cf624ad4d1ed7b85fe6666456629e0bafabc394",
+    "test": "c0bd6e427440c6452e6609679adb7bfe803dac83803a1c32990cb520f173d50e"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.6788050727297638,
+     "mcc_ci95": [
+      0.6593947919110167,
+      0.6994219712338438
+     ],
+     "kmer_baseline_mcc": 0.5734451523383789,
+     "published_dnabert2_mcc": 0.6804000000000001
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9833333333333333,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "prom_300_all",
+   "name": "Human promoter 300 bp (all)",
+   "gue_source": "GUE/prom_300_all",
+   "group": "promoter",
+   "expected_length_bp": 300,
+   "n_classes": 2,
+   "labels": {
+    "0": "not a promoter",
+    "1": "promoter"
+   },
+   "description": "classify a 300 bp human DNA sequence. 1 = promoter, 0 = not a promoter.",
+   "prompt_template": "Task: classify a 300 bp human DNA sequence. 1 = promoter, 0 = not a promoter.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 47356,
+    "train_pool_after_leakage_removal": 28545,
+    "dev": 5918,
+    "test": 5920
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 14906,
+     "1": 13639
+    },
+    "dev": {
+     "0": 2973,
+     "1": 2945
+    },
+    "test": {
+     "0": 2940,
+     "1": 2980
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'prom_300_all'",
+    "values": {
+     "DNABERT_3mer": 90.44,
+     "NT_500M_human": 87.71,
+     "NT_500M_1000g": 89.76,
+     "NT_2500M_1000g": 90.95,
+     "NT_2500M_multi": 91.01,
+     "DNABERT2": 86.77,
+     "DNABERT2_further_pretrained": 88.31
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Paper describes promoter windows as -249..+50 bp around the TSS. 300 bp train split is subsampled in GeneLens-Multi."
+   ],
+   "raw_sha256": {
+    "train": "4bcf0670a38b64ab7e87571b7dcec695084852708e65b797744849d0c6b4ed08",
+    "dev": "d55d950af5d3a7882f9706cd25309a3f513ce7c60bf39d0cc423c8bffd5a5a3c",
+    "test": "c77b312eb3f2c149ee5e54f0c781b585c4e65b742f0e7d9324818f2b56e71e67"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.8519835520279456,
+     "mcc_ci95": [
+      0.8381279617571729,
+      0.8644894500702042
+     ],
+     "kmer_baseline_mcc": 0.7468713674956196,
+     "published_dnabert2_mcc": 0.8676999999999999
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9933333333333333,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "prom_300_tata",
+   "name": "Human promoter 300 bp (TATA-box)",
+   "gue_source": "GUE/prom_300_tata",
+   "group": "promoter",
+   "expected_length_bp": 300,
+   "n_classes": 2,
+   "labels": {
+    "0": "not a promoter",
+    "1": "TATA promoter"
+   },
+   "description": "classify a 300 bp human DNA sequence. 1 = promoter containing a TATA box, 0 = not a promoter.",
+   "prompt_template": "Task: classify a 300 bp human DNA sequence. 1 = promoter containing a TATA box, 0 = not a promoter.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 4904,
+    "train_pool_after_leakage_removal": 2865,
+    "dev": 612,
+    "test": 613
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 1407,
+     "1": 1458
+    },
+    "dev": {
+     "0": 290,
+     "1": 322
+    },
+    "test": {
+     "0": 315,
+     "1": 298
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'prom_300_tata'",
+    "values": {
+     "DNABERT_3mer": 69.83,
+     "NT_500M_human": 78.07,
+     "NT_500M_1000g": 78.23,
+     "NT_2500M_1000g": 75.8,
+     "NT_2500M_multi": 79.43,
+     "DNABERT2": 71.59,
+     "DNABERT2_further_pretrained": 68.79
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Small task (4,904 train rows)."
+   ],
+   "raw_sha256": {
+    "train": "02b111f0c78a9dda4d3e9a122a9552b341b8c1a005a1d865619ed32de38022bb",
+    "dev": "1d2e8f6a630999e3c69dbdd77ffbeab73f3ba9e4c62a90d25879a0f6f94c3e91",
+    "test": "20957b76b54d03083b2a08a0b49be2c67e643bd81c8385f385bc057e2c872f6d"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 2865,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.6170097117833335,
+     "mcc_ci95": [
+      0.5519907965175752,
+      0.6787661063020319
+     ],
+     "kmer_baseline_mcc": 0.397259414557177,
+     "published_dnabert2_mcc": 0.7159
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9833333333333333,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "prom_300_notata",
+   "name": "Human promoter 300 bp (no TATA)",
+   "gue_source": "GUE/prom_300_notata",
+   "group": "promoter",
+   "expected_length_bp": 300,
+   "n_classes": 2,
+   "labels": {
+    "0": "not a promoter",
+    "1": "non-TATA promoter"
+   },
+   "description": "classify a 300 bp human DNA sequence. 1 = promoter without a TATA box, 0 = not a promoter.",
+   "prompt_template": "Task: classify a 300 bp human DNA sequence. 1 = promoter without a TATA box, 0 = not a promoter.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 42452,
+    "train_pool_after_leakage_removal": 25680,
+    "dev": 5303,
+    "test": 5307
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 13499,
+     "1": 12181
+    },
+    "dev": {
+     "0": 2681,
+     "1": 2622
+    },
+    "test": {
+     "0": 2625,
+     "1": 2682
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'prom_300_notata'",
+    "values": {
+     "DNABERT_3mer": 93.61,
+     "NT_500M_human": 90.75,
+     "NT_500M_1000g": 91.75,
+     "NT_2500M_1000g": 93.07,
+     "NT_2500M_multi": 94.0,
+     "DNABERT2": 94.27,
+     "DNABERT2_further_pretrained": 94.34
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "300 bp train split is subsampled in GeneLens-Multi."
+   ],
+   "raw_sha256": {
+    "train": "e4b79a272cb5052cc0b5a3cbc64bc494090f278de55cf2716111cb2611b66e4e",
+    "dev": "ed509583bb90f914a455f28ce05cd31d735deee552e03ce986acfd2847acd4f0",
+    "test": "9a9d0f99df1b52b303ec2a17260ea58f3c251f8e991f6e0a43c8eb68d292db03"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.9176324319003866,
+     "mcc_ci95": [
+      0.9073505266384303,
+      0.927433549293219
+     ],
+     "kmer_baseline_mcc": 0.8461534297548325,
+     "published_dnabert2_mcc": 0.9427
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9966666666666667,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "human_tf_0",
+   "name": "Human TF binding, set 0",
+   "gue_source": "GUE/human_tf_0",
+   "group": "tf_human",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_0). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_0). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 32378,
+    "train_pool_after_leakage_removal": 30703,
+    "dev": 1000,
+    "test": 1000
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 15926,
+     "1": 14777
+    },
+    "dev": {
+     "0": 483,
+     "1": 517
+    },
+    "test": {
+     "0": 500,
+     "1": 500
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'human_tf_0'",
+    "values": {
+     "DNABERT_3mer": 67.95,
+     "NT_500M_human": 61.59,
+     "NT_500M_1000g": 63.64,
+     "NT_2500M_1000g": 66.31,
+     "NT_2500M_multi": 66.64,
+     "DNABERT2": 71.99,
+     "DNABERT2_further_pretrained": 69.12
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). The mapping of index i to the ENCODE experiment (wgEncodeEH000552, -606, -1546, -1776, -2829 in listed order) is the paper's Table 12 order but not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "b321f8be18bb7a3d02286794c109254f07f55dd8e98be8fdd0cd3339c4321585",
+    "dev": "00d417cf660556434dd129cd13be2d86123c79385e14683933b19170b6c3dd30",
+    "test": "3945b6c6a93c21b550b742af8aa9587dd228fa0f4e5a90ea598a5ddb7afb6f69"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.5532761046609077,
+     "mcc_ci95": [
+      0.5020426951503837,
+      0.6033929494132432
+     ],
+     "kmer_baseline_mcc": 0.5616704302312935,
+     "published_dnabert2_mcc": 0.7199
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.98,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "human_tf_1",
+   "name": "Human TF binding, set 1",
+   "gue_source": "GUE/human_tf_1",
+   "group": "tf_human",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_1). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_1). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 30672,
+    "train_pool_after_leakage_removal": 29214,
+    "dev": 1000,
+    "test": 1000
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 15121,
+     "1": 14093
+    },
+    "dev": {
+     "0": 504,
+     "1": 496
+    },
+    "test": {
+     "0": 500,
+     "1": 500
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'human_tf_1'",
+    "values": {
+     "DNABERT_3mer": 70.9,
+     "NT_500M_human": 66.75,
+     "NT_500M_1000g": 70.17,
+     "NT_2500M_1000g": 68.3,
+     "NT_2500M_multi": 70.28,
+     "DNABERT2": 76.06,
+     "DNABERT2_further_pretrained": 71.87
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). The mapping of index i to the ENCODE experiment (wgEncodeEH000552, -606, -1546, -1776, -2829 in listed order) is the paper's Table 12 order but not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "f98591e9afbb464768b95440f38e0e7e7db5e6648c94b43d3db6d3d67e44415d",
+    "dev": "4e84254cc7fa0a61806bf81153330cd1e5aa58ca2ac204294f8a3eda53012b50",
+    "test": "9b42bd711381a91d69431ea1e030fe2cb1300898cc7531995b9c957f4c7019d6"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.5220116552438034,
+     "mcc_ci95": [
+      0.4724611827405565,
+      0.5761722612682986
+     ],
+     "kmer_baseline_mcc": 0.467952667451816,
+     "published_dnabert2_mcc": 0.7606
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9866666666666667,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "human_tf_2",
+   "name": "Human TF binding, set 2",
+   "gue_source": "GUE/human_tf_2",
+   "group": "tf_human",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_2). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_2). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 19000,
+    "train_pool_after_leakage_removal": 17553,
+    "dev": 999,
+    "test": 1000
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 9299,
+     "1": 8254
+    },
+    "dev": {
+     "0": 492,
+     "1": 507
+    },
+    "test": {
+     "0": 500,
+     "1": 500
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'human_tf_2'",
+    "values": {
+     "DNABERT_3mer": 60.51,
+     "NT_500M_human": 53.58,
+     "NT_500M_1000g": 52.73,
+     "NT_2500M_1000g": 58.7,
+     "NT_2500M_multi": 58.72,
+     "DNABERT2": 66.52,
+     "DNABERT2_further_pretrained": 62.96
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). The mapping of index i to the ENCODE experiment (wgEncodeEH000552, -606, -1546, -1776, -2829 in listed order) is the paper's Table 12 order but not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "dd055a47dc78d6627d9e2376014052ad2ec892e4566b7851ee47534d09df39ca",
+    "dev": "f28e9b5a8072e0a4fb8e3abf46a76323e49cd7a68818159a706498b1fe6f1bb3",
+    "test": "7e9deadb9f32be49c27bf4ba335ee93dd12ca7eb8de26749aaf3686e0d5212cc"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.4372388452791211,
+     "mcc_ci95": [
+      0.3830938862503721,
+      0.4915814642462044
+     ],
+     "kmer_baseline_mcc": 0.5151795172831363,
+     "published_dnabert2_mcc": 0.6652
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9733333333333334,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "human_tf_3",
+   "name": "Human TF binding, set 3",
+   "gue_source": "GUE/human_tf_3",
+   "group": "tf_human",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_3). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_3). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 27294,
+    "train_pool_after_leakage_removal": 26896,
+    "dev": 1000,
+    "test": 1000
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 13599,
+     "1": 13297
+    },
+    "dev": {
+     "0": 482,
+     "1": 518
+    },
+    "test": {
+     "0": 500,
+     "1": 500
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'human_tf_3'",
+    "values": {
+     "DNABERT_3mer": 53.03,
+     "NT_500M_human": 42.95,
+     "NT_500M_1000g": 45.24,
+     "NT_2500M_1000g": 49.08,
+     "NT_2500M_multi": 51.65,
+     "DNABERT2": 58.54,
+     "DNABERT2_further_pretrained": 55.35
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). The mapping of index i to the ENCODE experiment (wgEncodeEH000552, -606, -1546, -1776, -2829 in listed order) is the paper's Table 12 order but not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "aae3fbc3dcd7ea79e40ecbf9c9f1f4ec91182f6e24d0288b1a938d0c6aaebda5",
+    "dev": "619e77d370975617708a86879b0b432983f944621c8e5a2c220e897c1c70773d",
+    "test": "5adc4eafceb7ca90674d0e61030c602e3d5b9ffd6052bf7f9c73a0c5b6032693"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.3241283052734458,
+     "mcc_ci95": [
+      0.2632102964279222,
+      0.3843689942765276
+     ],
+     "kmer_baseline_mcc": 0.38470905438375974,
+     "published_dnabert2_mcc": 0.5854
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.96,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "human_tf_4",
+   "name": "Human TF binding, set 4",
+   "gue_source": "GUE/human_tf_4",
+   "group": "tf_human",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_4). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp human DNA sequence for transcription factor binding (ChIP-seq set human_tf_4). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 19000,
+    "train_pool_after_leakage_removal": 14219,
+    "dev": 985,
+    "test": 1000
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 9375,
+     "1": 4844
+    },
+    "dev": {
+     "0": 495,
+     "1": 490
+    },
+    "test": {
+     "0": 500,
+     "1": 500
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'human_tf_4'",
+    "values": {
+     "DNABERT_3mer": 69.76,
+     "NT_500M_human": 60.81,
+     "NT_500M_1000g": 62.82,
+     "NT_2500M_1000g": 67.59,
+     "NT_2500M_multi": 69.34,
+     "DNABERT2": 77.43,
+     "DNABERT2_further_pretrained": 74.94
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). The mapping of index i to the ENCODE experiment (wgEncodeEH000552, -606, -1546, -1776, -2829 in listed order) is the paper's Table 12 order but not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "16f385202d6efde5b18b8fb1463d6ca5ec50359eef27420c81396c826dcd71ed",
+    "dev": "37aec78935240c0fc3a60d21039bf7022317655a846bd71a0bf6230215d0c214",
+    "test": "1a4d26b553be29969a6cee82999cf737c9a1f7fee4979978d702480057f3d1af"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.5078774283764109,
+     "mcc_ci95": [
+      0.4540034111413125,
+      0.5586160966528063
+     ],
+     "kmer_baseline_mcc": 0.533710648190178,
+     "published_dnabert2_mcc": 0.7743000000000001
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9733333333333334,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "mouse_0",
+   "name": "Mouse TF binding, set 0",
+   "gue_source": "GUE/mouse_0",
+   "group": "tf_mouse",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_0). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_0). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 6478,
+    "train_pool_after_leakage_removal": 6476,
+    "dev": 810,
+    "test": 810
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 3229,
+     "1": 3247
+    },
+    "dev": {
+     "0": 415,
+     "1": 395
+    },
+    "test": {
+     "0": 405,
+     "1": 405
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'mouse_0'",
+    "values": {
+     "DNABERT_3mer": 42.31,
+     "NT_500M_human": 31.04,
+     "NT_500M_1000g": 39.26,
+     "NT_2500M_1000g": 48.31,
+     "NT_2500M_multi": 63.31,
+     "DNABERT2": 56.76,
+     "DNABERT2_further_pretrained": 64.23
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). Index-to-experiment mapping (Ch12Nrf2Iggrab, Ch12Znf384hpa004051Iggrab, MelJundIggrab, MelMafkDm2p5dStd, MelNelfeIggrab in listed order) is the paper's Table 12 order, not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "af189e0538d90725b5c9c7850f0a91389c73209da238932bcf24cdda51c1a1ac",
+    "dev": "9dc8af2dd5c8c73f52369e9938ccce8b55357761878dd060ba0424df7bfb68e9",
+    "test": "3e2776df8591fd261fc34d6326b5219e4464b6eeaf45c93cee114825c523e364"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.4936065745150605,
+     "mcc_ci95": [
+      0.43433677099705087,
+      0.5552853464877375
+     ],
+     "kmer_baseline_mcc": 0.6199420931598653,
+     "published_dnabert2_mcc": 0.5676
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.94,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "mouse_1",
+   "name": "Mouse TF binding, set 1",
+   "gue_source": "GUE/mouse_1",
+   "group": "tf_mouse",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_1). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_1). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 53952,
+    "train_pool_after_leakage_removal": 53948,
+    "dev": 6745,
+    "test": 6745
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 26994,
+     "1": 26954
+    },
+    "dev": {
+     "0": 3354,
+     "1": 3391
+    },
+    "test": {
+     "0": 3373,
+     "1": 3372
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'mouse_1'",
+    "values": {
+     "DNABERT_3mer": 79.1,
+     "NT_500M_human": 75.04,
+     "NT_500M_1000g": 75.49,
+     "NT_2500M_1000g": 80.02,
+     "NT_2500M_multi": 83.76,
+     "DNABERT2": 84.77,
+     "DNABERT2_further_pretrained": 86.28
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). Index-to-experiment mapping (Ch12Nrf2Iggrab, Ch12Znf384hpa004051Iggrab, MelJundIggrab, MelMafkDm2p5dStd, MelNelfeIggrab in listed order) is the paper's Table 12 order, not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "147734e744f87e15e3692b2b5e7b369f409ba61f345e1410b4f2232be743899d",
+    "dev": "15df05bdab79109c3be6e663891131cbb740d6c2a1bf8e29ac8be7c3adf86d73",
+    "test": "390e8741654752b6531e25ecc28def1d76a7395d34c4cc8fca52bc1357257e2a"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.7737588787739846,
+     "mcc_ci95": [
+      0.7588006006757739,
+      0.7885820379429735
+     ],
+     "kmer_baseline_mcc": 0.7142188663179776,
+     "published_dnabert2_mcc": 0.8477
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.98,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "mouse_2",
+   "name": "Mouse TF binding, set 2",
+   "gue_source": "GUE/mouse_2",
+   "group": "tf_mouse",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_2). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_2). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 2620,
+    "train_pool_after_leakage_removal": 2620,
+    "dev": 328,
+    "test": 328
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 1311,
+     "1": 1309
+    },
+    "dev": {
+     "0": 163,
+     "1": 165
+    },
+    "test": {
+     "0": 164,
+     "1": 164
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'mouse_2'",
+    "values": {
+     "DNABERT_3mer": 69.9,
+     "NT_500M_human": 61.67,
+     "NT_500M_1000g": 64.7,
+     "NT_2500M_1000g": 70.14,
+     "NT_2500M_multi": 71.52,
+     "DNABERT2": 79.32,
+     "DNABERT2_further_pretrained": 81.28
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). Index-to-experiment mapping (Ch12Nrf2Iggrab, Ch12Znf384hpa004051Iggrab, MelJundIggrab, MelMafkDm2p5dStd, MelNelfeIggrab in listed order) is the paper's Table 12 order, not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "19fba17ff1f9edead047d8e64bf0cf3a549963bb6e3b5ddb57ab4680bf6fed93",
+    "dev": "e75093cd48efe602ae5731ef65d11dba41249de689b9f17d29782d522c7f60f1",
+    "test": "6dcf8ec28c8dfbc3cbb5a307a9bb0f23152640f14995eaa0ff6ca3a8947f8219"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 2620,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.7804796430563302,
+     "mcc_ci95": [
+      0.7077088757762175,
+      0.8479213033478062
+     ],
+     "kmer_baseline_mcc": 0.7750298476945018,
+     "published_dnabert2_mcc": 0.7931999999999999
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9866666666666667,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "mouse_3",
+   "name": "Mouse TF binding, set 3",
+   "gue_source": "GUE/mouse_3",
+   "group": "tf_mouse",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_3). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_3). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 1904,
+    "train_pool_after_leakage_removal": 1903,
+    "dev": 239,
+    "test": 239
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 952,
+     "1": 951
+    },
+    "dev": {
+     "0": 119,
+     "1": 120
+    },
+    "test": {
+     "0": 120,
+     "1": 119
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'mouse_3'",
+    "values": {
+     "DNABERT_3mer": 55.4,
+     "NT_500M_human": 29.17,
+     "NT_500M_1000g": 33.07,
+     "NT_2500M_1000g": 42.25,
+     "NT_2500M_multi": 69.44,
+     "DNABERT2": 66.47,
+     "DNABERT2_further_pretrained": 73.49
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). Index-to-experiment mapping (Ch12Nrf2Iggrab, Ch12Znf384hpa004051Iggrab, MelJundIggrab, MelMafkDm2p5dStd, MelNelfeIggrab in listed order) is the paper's Table 12 order, not confirmed for the mirror.",
+    "Very small task (1,904 train rows, 239 test rows): wide CI."
+   ],
+   "raw_sha256": {
+    "train": "6bc922b57f57c96cbe3830206fce96604eab698f2aa4f208f44e23e9d825604f",
+    "dev": "40559edc1e494b9d80beaa20411f46e39862730423dbdf25347498d9650e4048",
+    "test": "86b1c18367557c864b1f20b1db6b27a780e18292fedced976d4a9bea65088b85"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 1903,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.5740959718267041,
+     "mcc_ci95": [
+      0.4603747831080886,
+      0.6736524772297199
+     ],
+     "kmer_baseline_mcc": 0.75070310469004,
+     "published_dnabert2_mcc": 0.6647
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9748953974895398,
+     "n": 239,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "mouse_4",
+   "name": "Mouse TF binding, set 4",
+   "gue_source": "GUE/mouse_4",
+   "group": "tf_mouse",
+   "expected_length_bp": 101,
+   "n_classes": 2,
+   "labels": {
+    "0": "not bound",
+    "1": "bound by the factor"
+   },
+   "description": "classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_4). 1 = bound, 0 = not bound.",
+   "prompt_template": "Task: classify a 101 bp mouse DNA sequence for transcription factor binding (ChIP-seq set mouse_4). 1 = bound, 0 = not bound.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 15064,
+    "train_pool_after_leakage_removal": 15062,
+    "dev": 1883,
+    "test": 1883
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 7568,
+     "1": 7494
+    },
+    "dev": {
+     "0": 905,
+     "1": 978
+    },
+    "test": {
+     "0": 942,
+     "1": 941
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'mouse_4'",
+    "values": {
+     "DNABERT_3mer": 41.97,
+     "NT_500M_human": 29.27,
+     "NT_500M_1000g": 34.01,
+     "NT_2500M_1000g": 43.4,
+     "NT_2500M_multi": 47.07,
+     "DNABERT2": 52.66,
+     "DNABERT2_further_pretrained": 50.8
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 101 bp (not 100). Index-to-experiment mapping (Ch12Nrf2Iggrab, Ch12Znf384hpa004051Iggrab, MelJundIggrab, MelMafkDm2p5dStd, MelNelfeIggrab in listed order) is the paper's Table 12 order, not confirmed for the mirror."
+   ],
+   "raw_sha256": {
+    "train": "2fa3b03e546c9fbda1eeac01281815b80936bee43306dce9c2f20b6e23a0fefa",
+    "dev": "7639b76469c8d4f66ab4fce2356035e7462e3535de787ebeb16daa8cf4f4b335",
+    "test": "554db17853c686fdabe85fd610196a22d602a0dd74b308ad88029f139b9f483f"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.3740383567043003,
+     "mcc_ci95": [
+      0.331682125037704,
+      0.4118553065829465
+     ],
+     "kmer_baseline_mcc": 0.4173060701430291,
+     "published_dnabert2_mcc": 0.5266
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.97,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "splice_reconstructed",
+   "name": "Human splice site (3-class)",
+   "gue_source": "GUE/splice_reconstructed",
+   "group": "splice",
+   "expected_length_bp": 400,
+   "n_classes": 3,
+   "labels": {
+    "0": "acceptor splice site",
+    "1": "donor splice site",
+    "2": "not a splice site"
+   },
+   "description": "classify a 400 bp human DNA sequence for splice sites. 0 = acceptor site, 1 = donor site, 2 = not a splice site.",
+   "prompt_template": "Task: classify a 400 bp human DNA sequence for splice sites. 0 = acceptor site, 1 = donor site, 2 = not a splice site.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16,
+    "2": 17
+   },
+   "primary_metric": "mcc (multiclass)",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy"
+   ],
+   "sizes": {
+    "train_raw": 36496,
+    "train_pool_after_leakage_removal": 34683,
+    "dev": 4512,
+    "test": 4562
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 7398,
+     "1": 7265,
+     "2": 20020
+    },
+    "dev": {
+     "0": 978,
+     "1": 961,
+     "2": 2573
+    },
+    "test": {
+     "0": 956,
+     "1": 1025,
+     "2": 2581
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'splice_reconstructed'",
+    "values": {
+     "DNABERT_3mer": 84.14,
+     "NT_500M_human": 79.71,
+     "NT_500M_1000g": 80.97,
+     "NT_2500M_1000g": 85.78,
+     "NT_2500M_multi": 89.35,
+     "DNABERT2": 84.99,
+     "DNABERT2_further_pretrained": 85.93
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Sequences are 400 bp (not ~80) and classes are imbalanced (class 2 about 56%).",
+    "Label meaning is INFERRED from the data, not documented in the mirror: class 0 rows carry AG at positions 198-199 (99.3% of train rows), class 1 rows carry GT at positions 200-201 (98.2%), class 2 rows mostly neither (acceptor AG then donor GT canonical dinucleotides).",
+    "Primary metric is multiclass MCC (DNABERT-2 paper Table 12 lists mcc for Splice); macro-F1 is reported as secondary."
+   ],
+   "raw_sha256": {
+    "train": "9d5c8f7c1a844dcedb08f4d9d3ecb27c3bdca59393ee702c79e8c57277c6e39d",
+    "dev": "17e90e45dad0ba2abfe4ee160a32d0fa0405131bd7af1a3d7414e9a005739e34",
+    "test": "0814a48712ea5871d1a4793d146d9765e5ee7301bcb5d063dbd3f44b675d7e31"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 6000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.5177656723494801,
+     "mcc_ci95": [
+      0.4953725759658056,
+      0.5393197878962838
+     ],
+     "kmer_baseline_mcc": 0.22657498698168158,
+     "published_dnabert2_mcc": 0.8499
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.97,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "emp_H3",
+   "name": "Yeast histone mark H3",
+   "gue_source": "GUE/emp_H3",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H3 mark absent",
+    "1": "H3 mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 11971,
+    "train_pool_after_leakage_removal": 2745,
+    "dev": 1497,
+    "test": 1497
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 1311,
+     "1": 1434
+    },
+    "dev": {
+     "0": 735,
+     "1": 762
+    },
+    "test": {
+     "0": 742,
+     "1": 755
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H3'",
+    "values": {
+     "DNABERT_3mer": 74.15,
+     "NT_500M_human": 69.67,
+     "NT_500M_1000g": 72.52,
+     "NT_2500M_1000g": 74.61,
+     "NT_2500M_multi": 78.77,
+     "DNABERT2": 78.27,
+     "DNABERT2_further_pretrained": 80.17
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "29d3296d932ed1d0783578f023e4d4c2d0c95759f3b0781fd2a9ab8edf84182b",
+    "dev": "9a1d8e477b04103a59a98ca65c90c517183cca59e028cf358f8ac57bb49e2270",
+    "test": "e5fa7206565f3adcf480b25c8e1545fa4cf812f39b141d0dddface495b1ddf4b"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 2745,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.6275060488431496,
+     "mcc_ci95": [
+      0.58775178982783,
+      0.6675989470767293
+     ],
+     "kmer_baseline_mcc": 0.5661648677585102,
+     "published_dnabert2_mcc": 0.7827
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9933333333333333,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "emp_H3K14ac",
+   "name": "Yeast histone mark H3K14ac",
+   "gue_source": "GUE/emp_H3K14ac",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H3K14ac mark absent",
+    "1": "H3K14ac mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K14ac. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K14ac. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 26438,
+    "train_pool_after_leakage_removal": 6731,
+    "dev": 3305,
+    "test": 3305
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 3078,
+     "1": 3653
+    },
+    "dev": {
+     "0": 1379,
+     "1": 1926
+    },
+    "test": {
+     "0": 1409,
+     "1": 1896
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H3K14ac'",
+    "values": {
+     "DNABERT_3mer": 42.07,
+     "NT_500M_human": 33.55,
+     "NT_500M_1000g": 39.37,
+     "NT_2500M_1000g": 44.08,
+     "NT_2500M_multi": 56.2,
+     "DNABERT2": 52.57,
+     "DNABERT2_further_pretrained": 57.42
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "d26ef772df694bb9eb49b078aaaa67e310b65fceb963197e22ef7b4bfc644d90",
+    "dev": "2c63d281d60152bdceaa290ca47a45a54c3233fb37ed9db709ea7be935fd2bb5",
+    "test": "481fe7df3a4ebd2fd0e4c94bcb1d8101cedc08d043617b1ae0a9ab43e700e18c"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 3000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.32159177465121624,
+     "mcc_ci95": [
+      0.2918235463824281,
+      0.3558925620926176
+     ],
+     "kmer_baseline_mcc": 0.24795220556384998,
+     "published_dnabert2_mcc": 0.5257000000000001
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9366666666666666,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "emp_H3K36me3",
+   "name": "Yeast histone mark H3K36me3",
+   "gue_source": "GUE/emp_H3K36me3",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H3K36me3 mark absent",
+    "1": "H3K36me3 mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K36me3. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K36me3. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 27904,
+    "train_pool_after_leakage_removal": 7518,
+    "dev": 3488,
+    "test": 3488
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 3281,
+     "1": 4237
+    },
+    "dev": {
+     "0": 1627,
+     "1": 1861
+    },
+    "test": {
+     "0": 1546,
+     "1": 1942
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H3K36me3'",
+    "values": {
+     "DNABERT_3mer": 48.49,
+     "NT_500M_human": 44.14,
+     "NT_500M_1000g": 45.58,
+     "NT_2500M_1000g": 50.86,
+     "NT_2500M_multi": 61.99,
+     "DNABERT2": 56.88,
+     "DNABERT2_further_pretrained": 61.9
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "645b973dfe3dbf73ca3acd274ca4490708366bcc2e4d37dfbebc0d85e954aaeb",
+    "dev": "bd95ded07a1dc6a7b9bcb4e946ed845ed5181918301b3509a307eed5dfadb868",
+    "test": "ff0afb0db1e45ac845d4b26c388530104ca4d2f1f4284ba78c1e9a160ffc87bf"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 3000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.33661839023460144,
+     "mcc_ci95": [
+      0.3057105470458098,
+      0.3669869233229567
+     ],
+     "kmer_baseline_mcc": 0.31009096918374124,
+     "published_dnabert2_mcc": 0.5688
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.98,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "emp_H3K4me1",
+   "name": "Yeast histone mark H3K4me1",
+   "gue_source": "GUE/emp_H3K4me1",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H3K4me1 mark absent",
+    "1": "H3K4me1 mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K4me1. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K4me1. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 25341,
+    "train_pool_after_leakage_removal": 6828,
+    "dev": 3168,
+    "test": 3168
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 2758,
+     "1": 4070
+    },
+    "dev": {
+     "0": 1477,
+     "1": 1691
+    },
+    "test": {
+     "0": 1434,
+     "1": 1734
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H3K4me1'",
+    "values": {
+     "DNABERT_3mer": 42.95,
+     "NT_500M_human": 37.15,
+     "NT_500M_1000g": 40.45,
+     "NT_2500M_1000g": 43.1,
+     "NT_2500M_multi": 55.3,
+     "DNABERT2": 50.52,
+     "DNABERT2_further_pretrained": 53.0
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "5725edec75e4a9a80dd4cce0321ec52023fd023e9496f5243a82dc02e14e2ed5",
+    "dev": "2dfe59b40e1c766e9201eb15b3bbdec74f10aba42ceeec536bc120946dc39508",
+    "test": "05d08f4ab676671f243d1bd25c22ed05a5131c6d81fa89bdcd5c3f165bdcca6c"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 3000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.31183269514273676,
+     "mcc_ci95": [
+      0.27675692277111813,
+      0.34613572757987693
+     ],
+     "kmer_baseline_mcc": 0.21078420143223528,
+     "published_dnabert2_mcc": 0.5052
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.99,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "emp_H3K4me2",
+   "name": "Yeast histone mark H3K4me2",
+   "gue_source": "GUE/emp_H3K4me2",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H3K4me2 mark absent",
+    "1": "H3K4me2 mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K4me2. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K4me2. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 24545,
+    "train_pool_after_leakage_removal": 6543,
+    "dev": 3069,
+    "test": 3069
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 2641,
+     "1": 3902
+    },
+    "dev": {
+     "0": 1270,
+     "1": 1799
+    },
+    "test": {
+     "0": 1274,
+     "1": 1795
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H3K4me2'",
+    "values": {
+     "DNABERT_3mer": 31.34,
+     "NT_500M_human": 30.87,
+     "NT_500M_1000g": 31.05,
+     "NT_2500M_1000g": 30.28,
+     "NT_2500M_multi": 36.49,
+     "DNABERT2": 31.13,
+     "DNABERT2_further_pretrained": 39.89
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "757c2fc17d77e79a3cbd8ce6728afc49cfedd1ddaae3cded6293b84f92ff5dd7",
+    "dev": "ca704119a7e528eb574098e9d62bd59c938f3c6173c52a63f9b16fe016021b17",
+    "test": "e6809dfc61cf5e8d500a8c7f237a391f1d1e2bec1375a46d6c0dcb946414f571"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 3000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.2498289145789541,
+     "mcc_ci95": [
+      0.21362356880369374,
+      0.2861275892409124
+     ],
+     "kmer_baseline_mcc": 0.2024612310743535,
+     "published_dnabert2_mcc": 0.31129999999999997
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9666666666666667,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "emp_H3K4me3",
+   "name": "Yeast histone mark H3K4me3",
+   "gue_source": "GUE/emp_H3K4me3",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H3K4me3 mark absent",
+    "1": "H3K4me3 mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K4me3. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K4me3. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 29439,
+    "train_pool_after_leakage_removal": 7896,
+    "dev": 3680,
+    "test": 3680
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 3849,
+     "1": 4047
+    },
+    "dev": {
+     "0": 1726,
+     "1": 1954
+    },
+    "test": {
+     "0": 1731,
+     "1": 1949
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H3K4me3'",
+    "values": {
+     "DNABERT_3mer": 28.92,
+     "NT_500M_human": 24.06,
+     "NT_500M_1000g": 26.16,
+     "NT_2500M_1000g": 30.87,
+     "NT_2500M_multi": 40.34,
+     "DNABERT2": 36.27,
+     "DNABERT2_further_pretrained": 41.2
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "bcab49c1c27dd09bc0e68dd375ac56eb48c4602c2c8fa523b585b3fcfa25f993",
+    "dev": "b209493b09826a5dd16cefa07156b8b8cdc120246ca610a153dae97b8dd8d119",
+    "test": "c457b1314a3e137f4ef185f0aea34fc9ef5736d7ec49537f3fdd2391754f4c68"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 3000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.21161212747377642,
+     "mcc_ci95": [
+      0.18194757359780675,
+      0.24240881344840384
+     ],
+     "kmer_baseline_mcc": 0.1718209431050903,
+     "published_dnabert2_mcc": 0.3627
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.93,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "emp_H3K79me3",
+   "name": "Yeast histone mark H3K79me3",
+   "gue_source": "GUE/emp_H3K79me3",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H3K79me3 mark absent",
+    "1": "H3K79me3 mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K79me3. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K79me3. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 23069,
+    "train_pool_after_leakage_removal": 5994,
+    "dev": 2884,
+    "test": 2884
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 2844,
+     "1": 3150
+    },
+    "dev": {
+     "0": 1322,
+     "1": 1562
+    },
+    "test": {
+     "0": 1358,
+     "1": 1526
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H3K79me3'",
+    "values": {
+     "DNABERT_3mer": 60.12,
+     "NT_500M_human": 58.35,
+     "NT_500M_1000g": 59.33,
+     "NT_2500M_1000g": 61.2,
+     "NT_2500M_multi": 64.7,
+     "DNABERT2": 67.39,
+     "DNABERT2_further_pretrained": 65.46
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "fb49382024220e3b1fb70302f88afa71d8efc92d9480afe01543624ea1ab27ec",
+    "dev": "bc3bcf0147b9f00159d44387649bc6f38ad8926639643df7cecc060ada50732b",
+    "test": "b9ee1239cf89c236bdb0777f521fb4e76b66123af7fe1abd4e09a9b06f9b5b89"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 3000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.519095741505566,
+     "mcc_ci95": [
+      0.48507005404089437,
+      0.5485963561129353
+     ],
+     "kmer_baseline_mcc": 0.42877648230187065,
+     "published_dnabert2_mcc": 0.6739
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.98,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "emp_H3K9ac",
+   "name": "Yeast histone mark H3K9ac",
+   "gue_source": "GUE/emp_H3K9ac",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H3K9ac mark absent",
+    "1": "H3K9ac mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K9ac. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H3K9ac. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 22224,
+    "train_pool_after_leakage_removal": 5519,
+    "dev": 2779,
+    "test": 2779
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 2569,
+     "1": 2950
+    },
+    "dev": {
+     "0": 1262,
+     "1": 1517
+    },
+    "test": {
+     "0": 1244,
+     "1": 1535
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H3K9ac'",
+    "values": {
+     "DNABERT_3mer": 50.48,
+     "NT_500M_human": 45.81,
+     "NT_500M_1000g": 49.29,
+     "NT_2500M_1000g": 52.36,
+     "NT_2500M_multi": 56.01,
+     "DNABERT2": 55.63,
+     "DNABERT2_further_pretrained": 57.07
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "9b31ec75f951a38d521c554f4f3c4c95fe899bd7c862d007b7394fff210a6424",
+    "dev": "b6121d483459d2e7797aefcd913991ec3e2ffd84abbd0735760f29c23ae67bdb",
+    "test": "fc5fbe3cb08c81c30c51b616e60bc14721d6a180fc0c08dc73f3b5b4387510b5"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 3000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.3568578448595425,
+     "mcc_ci95": [
+      0.32176270290593856,
+      0.39062289463410876
+     ],
+     "kmer_baseline_mcc": 0.28855310405374907,
+     "published_dnabert2_mcc": 0.5563
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9466666666666667,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  },
+  {
+   "id": "emp_H4",
+   "name": "Yeast histone mark H4",
+   "gue_source": "GUE/emp_H4",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H4 mark absent",
+    "1": "H4 mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H4. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H4. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 11679,
+    "train_pool_after_leakage_removal": 2757,
+    "dev": 1461,
+    "test": 1461
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 1538,
+     "1": 1219
+    },
+    "dev": {
+     "0": 823,
+     "1": 638
+    },
+    "test": {
+     "0": 814,
+     "1": 647
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H4'",
+    "values": {
+     "DNABERT_3mer": 78.27,
+     "NT_500M_human": 76.17,
+     "NT_500M_1000g": 76.29,
+     "NT_2500M_1000g": 79.76,
+     "NT_2500M_multi": 81.67,
+     "DNABERT2": 80.71,
+     "DNABERT2_further_pretrained": 81.86
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "6daa0fd1e86d99eccec529442793e1c39fd14aa5c306c6c15ebc3fcaa7feb91a",
+    "dev": "506812e376a4260b3adc0bb5cdbc08693d6948b18026536e78c31a2e04af865c",
+    "test": "cd011ed4d9b65f404bd55022bd1dda935e44c7c43fc5bc6407ae598b22108267"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 2757,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.716632257489734,
+     "mcc_ci95": [
+      0.6791689573354098,
+      0.7502114060791875
+     ],
+     "kmer_baseline_mcc": 0.6623782226669674,
+     "published_dnabert2_mcc": 0.8070999999999999
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.99,
+     "n": 300,
+     "pass_98pct": true
+    }
+   }
+  },
+  {
+   "id": "emp_H4ac",
+   "name": "Yeast histone mark H4ac",
+   "gue_source": "GUE/emp_H4ac",
+   "group": "epigenetic_yeast",
+   "expected_length_bp": 500,
+   "n_classes": 2,
+   "labels": {
+    "0": "H4ac mark absent",
+    "1": "H4ac mark present"
+   },
+   "description": "classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H4ac. 1 = mark present, 0 = mark absent.",
+   "prompt_template": "Task: classify a 500 bp yeast (S. cerevisiae) DNA sequence for the histone mark H4ac. 1 = mark present, 0 = mark absent.\nResearch use only; not a medical diagnosis.\nSequence: {sequence}\nLabel:",
+   "label_token_ids": {
+    "0": 15,
+    "1": 16
+   },
+   "primary_metric": "mcc",
+   "secondary_metrics": [
+    "macro_f1",
+    "accuracy",
+    "auroc"
+   ],
+   "sizes": {
+    "train_raw": 27275,
+    "train_pool_after_leakage_removal": 6993,
+    "dev": 3410,
+    "test": 3410
+   },
+   "class_balance": {
+    "train_pool": {
+     "0": 3310,
+     "1": 3683
+    },
+    "dev": {
+     "0": 1587,
+     "1": 1823
+    },
+    "test": {
+     "0": 1595,
+     "1": 1815
+    }
+   },
+   "published_reference": {
+    "metric": "MCC x100 as printed (paper Table 12: metric = mcc)",
+    "scale": "0-100",
+    "source": "Zhou et al. 2023, DNABERT-2, arXiv:2306.15006, Appendix A.1 Table 6 (https://arxiv.org/html/2306.15006); per-dataset column 'emp_H4ac'",
+    "values": {
+     "DNABERT_3mer": 38.6,
+     "NT_500M_human": 33.74,
+     "NT_500M_1000g": 36.79,
+     "NT_2500M_1000g": 41.46,
+     "NT_2500M_multi": 49.13,
+     "DNABERT2": 50.43,
+     "DNABERT2_further_pretrained": 50.35
+    },
+    "verification": "extracted programmatically from the arXiv HTML by a sub-agent; no standard deviations printed in the paper (mean of 3 seeds); see tasks.json top-level notes"
+   },
+   "caveats": [
+    "Added in the 10 GPU-hour scope (epigenetic marks). Species is yeast per the DNABERT-2 paper Table 1, not human; sequences are 500 bp.",
+    "Capped subsample of the train split (see pre-registration)."
+   ],
+   "raw_sha256": {
+    "train": "d792b43ecbb4b77b7bb4abe9afb64c71b0a204cc454f2b52c8e593e19bca3f5d",
+    "dev": "4e8fa824c32417b2d63a2e186f4a80f7fd8cc2c8edeebfc6a0ab4646556d154d",
+    "test": "94a034b4cb7fcd6cf4c28abbd6c69650c6fd3b3ab68da8819fb9066f11d1518e"
+   },
+   "training": {
+    "in_training": true,
+    "train_rows": 3000,
+    "epochs": 2
+   },
+   "results": {
+    "dev": {
+     "mcc": 0.29571373396419853,
+     "mcc_ci95": [
+      0.2638884219886221,
+      0.3295352651348232
+     ],
+     "kmer_baseline_mcc": 0.24712850454216945,
+     "published_dnabert2_mcc": 0.5043
+    },
+    "gguf_q5_k_m_parity": {
+     "agreement": 0.9433333333333334,
+     "n": 300,
+     "pass_98pct": false
+    }
+   }
+  }
+ ],
+ "model": {
+  "base_model": "unsloth/Qwen3-4B-Base",
+  "prompt_version": "genelens-prompt-v3-multitask",
+  "lora_r": 64,
+  "lr": 0.0001,
+  "epochs": 2.0,
+  "adapter_sha256": {
+   "adapter_model.safetensors": "8abe5ecb36e8785df8a314a4de1878a51230e65599eecfbcc9d771f34415d1a7"
+  },
+  "train_rows": 140552,
+  "gpu": "NVIDIA L4",
+  "packages": {
+   "unsloth": "2026.11.12",
+   "unsloth_zoo": "2026.11.12",
+   "transformers": "4.57.6",
+   "trl": "0.22.2",
+   "peft": "0.21.2",
+   "bitsandbytes": "0.50.2",
+   "torch": "2.14.1+cu130",
+   "accelerate": "1.15.0"
+  },
+  "gguf_sha256": {
+   "genelens-multi-qwen3-4b-Q5_K_M.gguf": "8521b31006be67b97e4ac1e969db2f7979c16a092123b22db41bfe332df5b49d"
+  }
+ }
+}

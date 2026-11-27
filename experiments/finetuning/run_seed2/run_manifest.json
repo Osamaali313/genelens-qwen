@@ -1,0 +1,102 @@
+{
+  "prompt_version": "genelens-prompt-v2-raw",
+  "args": {
+    "model": "unsloth/Qwen3-4B-Base",
+    "data": "/content/genelens/data/clean",
+    "out": "/content/run_s2",
+    "epochs": 2.0,
+    "lr": 0.0002,
+    "rank": 32,
+    "alpha": 32,
+    "batch": 32,
+    "grad_accum": 1,
+    "max_len": 256,
+    "seed": 2,
+    "load_4bit": false,
+    "smoke": false,
+    "max_steps": -1,
+    "skip_base_eval": true
+  },
+  "label_token_ids": {
+    "0": 15,
+    "1": 16
+  },
+  "trainable_params": 66060288,
+  "total_params": 4088528384,
+  "lora_B_abs_sum_after_training": 124570.03913879395,
+  "adapter_reload_max_abs_dz": 0.25,
+  "adapter_reload_prediction_agreement": 0.9921875,
+  "train_metrics": {
+    "train_runtime": 5042.3749,
+    "train_samples_per_second": 18.671,
+    "train_steps_per_second": 0.583,
+    "total_flos": 1.6968996620314214e+17,
+    "train_loss": 0.41267634303208356,
+    "epoch": 2.0
+  },
+  "peak_vram_gb": 8.83,
+  "duration_s": 5212.3,
+  "gpu": "NVIDIA L4",
+  "python": "3.13.16",
+  "packages": {
+    "unsloth": "2026.11.12",
+    "unsloth_zoo": "2026.11.12",
+    "transformers": "4.57.6",
+    "trl": "0.22.2",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.50.2",
+    "torch": "2.14.1+cu130",
+    "accelerate": "1.15.0"
+  },
+  "data_sha256": {
+    "train": "73474c4f946c3a610cb78c68a138bf88bb4e14d16c9cf60ef98a4c836a75a007",
+    "dev": "6611377f94512a7fab55e588c7e7f1de730fb012b16b72b92b83f7c13eb6efb6"
+  },
+  "adapter_sha256": {
+    "adapter_model.safetensors": "ca69b18dbae6ceebc8c32f81a51cd7639c6ca386b282a13a3f855d88661074a8"
+  },
+  "results_dev": {
+    "qwen_lora_tuned": {
+      "n": 5903,
+      "mcc": 0.6744830280812344,
+      "accuracy": 0.8372014230052516,
+      "balanced_accuracy": 0.8372351648704868,
+      "macro_f1": 0.8372011239951851,
+      "f1_class0": 0.837421756048046,
+      "f1_class1": 0.836980491942324,
+      "precision": 0.8428425008541168,
+      "recall": 0.831199460916442,
+      "confusion": {
+        "tn": 2475,
+        "fp": 460,
+        "fn": 501,
+        "tp": 2467
+      },
+      "auroc": 0.9150914697144327,
+      "auprc": 0.9152403336095649,
+      "ci95": {
+        "mcc": [
+          0.6548957142170623,
+          0.6937390993130708
+        ],
+        "macro_f1": [
+          0.8273639016134239,
+          0.8468634311891338
+        ],
+        "accuracy": [
+          0.8273674402846011,
+          0.8468660003388108
+        ],
+        "auroc": [
+          0.9077958645770674,
+          0.9218298204700222
+        ],
+        "auprc": [
+          0.9072412596790058,
+          0.9230063452015504
+        ]
+      }
+    }
+  },
+  "note": "dev results; test untouched"
+}

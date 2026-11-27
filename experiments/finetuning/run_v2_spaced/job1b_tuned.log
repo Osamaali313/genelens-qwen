@@ -1,0 +1,21 @@
+W1126 21:21:27.121000 12558 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1126 21:21:27.160000 12558 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.11.12: Fast Qwen3 patching. Transformers: 4.57.6.
+   \\   /|    NVIDIA A100-SXM4-40GB. Num GPUs = 1. Max memory: 39.494 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.14.1+cu130. CUDA: 8.0. CUDA Toolkit: 13.0. Triton: 3.8.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = True]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.14s/it]
+Unsloth 2026.11.12 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+Unsloth: compiling each transformer block as one region (Qwen3DecoderLayer).
+tuned zero: mcc=0.6584 acc=0.8290 auroc=0.9021 (5s)
+GATE tuned zero vs stored run1 dev z: agreement 0.997 corr 0.999615328230991
+tuned rand_k4_s1: mcc=0.3922 acc=0.6480 auroc=0.8615 (17s)
+tuned rand_k4_s2: mcc=0.3980 acc=0.6470 auroc=0.8637 (17s)
+tuned rand_k4_s3: mcc=0.3592 acc=0.6380 auroc=0.8568 (17s)
+tuned nn_k2: mcc=0.5493 acc=0.7740 auroc=0.8570 (10s)
+tuned nn_k4: mcc=0.5119 acc=0.7550 auroc=0.8527 (17s)
+SCORE_DONE tuned

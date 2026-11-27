@@ -1,0 +1,73 @@
+name: desktop-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["desktop/**", ".github/workflows/desktop-build.yml"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest, llama: win32-x64, builder: "--win --x64" }
+          - { name: macos-arm64, os: macos-15, llama: darwin-arm64, builder: "--mac --arm64" }
+          - { name: macos-x64, os: macos-15-intel, llama: darwin-x64, builder: "--mac --x64" }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Fetch pinned llama.cpp server (SHA-256 verified)
+        run: node scripts/fetch-llama-server.mjs ${{ matrix.llama }}
+      - run: npm run build
+      # Unsigned by default. For signed releases add CSC_LINK/CSC_KEY_PASSWORD (+ APPLE_* for notarization)
+      # as repository secrets; never commit certificates.
+      - name: Package
+        run: npx electron-builder ${{ matrix.builder }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genelens-${{ matrix.name }}-unsigned
+          path: |
+            desktop/release/*.exe
+            desktop/release/*.dmg
+          if-no-files-found: error
+
+      # Real-model smoke test of the BUILT app. Needs the fine-tuned GGUF: set repository variables
+      # GENELENS_MODEL_URL and GENELENS_MODEL_SHA256 (the model is not stored in git).
+      - name: Smoke test (real model, built app)
+        if: ${{ vars.GENELENS_MODEL_URL != '' }}
+        shell: bash
+        env:
+          MODEL_URL: ${{ vars.GENELENS_MODEL_URL }}
+          MODEL_SHA256: ${{ vars.GENELENS_MODEL_SHA256 }}
+        run: |
+          curl -fL "$MODEL_URL" -o model.gguf
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            echo "$MODEL_SHA256  model.gguf" | sha256sum -c -
+            APP="release/win-unpacked/GeneLens.exe"
+          else
+            echo "$MODEL_SHA256  model.gguf" | shasum -a 256 -c -
+            APP="$(ls -d release/mac*/GeneLens.app)/Contents/MacOS/GeneLens"
+          fi
+          GENELENS_MODEL="$PWD/model.gguf" "$APP" --smoke-test --smoke-out="$PWD/smoke.json"
+          cat smoke.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && vars.GENELENS_MODEL_URL != '' }}
+        with:
+          name: smoke-${{ matrix.name }}
+          path: desktop/smoke.json
+          if-no-files-found: ignore

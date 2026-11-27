@@ -1,0 +1,98 @@
+{
+  "frozen": true,
+  "policy": "published splits; train/dev exact-overlap with later splits removed; test untouched",
+  "seed_for_any_subsampling": 3407,
+  "splits": {
+    "train": {
+      "rows": 47072,
+      "class_counts": {
+        "0": 23619,
+        "1": 23453
+      },
+      "length_min_max": [
+        70,
+        70
+      ],
+      "gc_mean_by_class": {
+        "0": 0.5418,
+        "1": 0.6292
+      },
+      "sequences_sha256": "565b0869f06c634dde96d10383404dcdd0db46b603defc2c7818572aa0280ea5",
+      "csv_sha256": "73474c4f946c3a610cb78c68a138bf88bb4e14d16c9cf60ef98a4c836a75a007"
+    },
+    "dev": {
+      "rows": 5903,
+      "class_counts": {
+        "0": 2935,
+        "1": 2968
+      },
+      "length_min_max": [
+        70,
+        70
+      ],
+      "gc_mean_by_class": {
+        "0": 0.5424,
+        "1": 0.6297
+      },
+      "sequences_sha256": "c2272af3469fe17c9d051d8c95084aec53cda774ae413456f2ed711ec8241a70",
+      "csv_sha256": "6611377f94512a7fab55e588c7e7f1de730fb012b16b72b92b83f7c13eb6efb6"
+    },
+    "test": {
+      "rows": 5920,
+      "class_counts": {
+        "0": 2952,
+        "1": 2968
+      },
+      "length_min_max": [
+        70,
+        70
+      ],
+      "gc_mean_by_class": {
+        "0": 0.5408,
+        "1": 0.6305
+      },
+      "sequences_sha256": "fc07346ae364a130ef089635b3449624d339084a7cae94977e95a332fbb10143",
+      "csv_sha256": "b1babbb52abd0fb5328eccc4ce8ab60d0a58d28bdc88c30f8e2140cf1684ce0c"
+    }
+  },
+  "overlap_audit_before_decontamination": {
+    "k": 24,
+    "pairs": {
+      "train_vs_dev": {
+        "exact_overlap": 54,
+        "revcomp_overlap": 0,
+        "dev_seqs_sharing_24mer_with_train": 1729
+      },
+      "train_vs_test": {
+        "exact_overlap": 42,
+        "revcomp_overlap": 0,
+        "test_seqs_sharing_24mer_with_train": 1677
+      },
+      "dev_vs_test": {
+        "exact_overlap": 8,
+        "revcomp_overlap": 0,
+        "test_seqs_sharing_24mer_with_dev": 242
+      }
+    }
+  },
+  "overlap_audit_after_decontamination": {
+    "k": 24,
+    "pairs": {
+      "train_vs_dev": {
+        "exact_overlap": 0,
+        "revcomp_overlap": 0,
+        "dev_seqs_sharing_24mer_with_train": 1683
+      },
+      "train_vs_test": {
+        "exact_overlap": 0,
+        "revcomp_overlap": 0,
+        "test_seqs_sharing_24mer_with_train": 1649
+      },
+      "dev_vs_test": {
+        "exact_overlap": 0,
+        "revcomp_overlap": 0,
+        "test_seqs_sharing_24mer_with_dev": 235
+      }
+    }
+  }
+}

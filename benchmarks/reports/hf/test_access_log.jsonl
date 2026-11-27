@@ -1,0 +1,8 @@
+{"name": "base_test", "model": "unsloth/Qwen3-4B-Base", "split": "test", "time": "2026-11-25T23:52:18.510407+00:00"}
+{"name": "tuned_test", "model": "/content/run1/adapter", "split": "test", "time": "2026-11-25T23:54:35.484664+00:00"}
+{"name": "tuned_test_s1", "model": "/content/run_s1/adapter", "split": "test", "time": "2026-11-26T02:28:11.472483+00:00"}
+{"name": "tuned_test_s2", "model": "/content/run_s2/adapter", "split": "test", "time": "2026-11-26T03:57:48.425216+00:00"}
+{"name": "tuned_v2_test", "model": "/content/run_v2/adapter", "split": "test", "time": "2026-11-26T21:25:14.625115+00:00"}
+{"name": "tuned_v2_test_s1", "model": "/content/run_v2_s1/adapter", "split": "test", "time": "2026-11-26T22:47:04.142374+00:00"}
+{"name": "tuned_v2_test_s2", "model": "/content/run_v2_s2/adapter", "split": "test", "time": "2026-11-26T23:19:36.468548+00:00"}
+{"name": "tuned_raw_a100_test", "model": "/content/run_raw_a100/adapter", "split": "test", "time": "2026-11-27T00:15:38.386934+00:00"}

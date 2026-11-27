@@ -1,0 +1,12 @@
+{
+  "model": "genelens-qwen3-4b-promoter-Q5_K_M.gguf",
+  "n": 200,
+  "platform": "win32-x64",
+  "threads": 4,
+  "mcc": 0.6700482189052651,
+  "accuracy": 0.835,
+  "agreementWithHf": 0.97,
+  "hfMccOnSubset": 0.710194906676701,
+  "msPerSeq": 2810,
+  "generatedAt": "2026-11-26T00:49:48.318Z"
+}

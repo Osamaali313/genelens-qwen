@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-11-26T04:02:15.131774+00:00",
+  "n_runs": 3,
+  "primary": "tuned_test (seed 3407, declared before any test scoring)",
+  "runs": [
+    {
+      "name": "tuned_test",
+      "seed": "3407 (primary)",
+      "mcc": 0.6720864633284039,
+      "ci95_mcc": [
+        0.6515543550466414,
+        0.6904078834571488
+      ],
+      "accuracy": 0.8356418918918919,
+      "auroc": 0.9164175094412669
+    },
+    {
+      "name": "tuned_test_s1",
+      "seed": "1",
+      "mcc": 0.6742172644058622,
+      "ci95_mcc": [
+        0.6538638997168423,
+        0.6928301285491838
+      ],
+      "accuracy": 0.8368243243243243,
+      "auroc": 0.9181074528484503
+    },
+    {
+      "name": "tuned_test_s2",
+      "seed": "2",
+      "mcc": 0.6782659227599677,
+      "ci95_mcc": [
+        0.6584584390537724,
+        0.6960862943300136
+      ],
+      "accuracy": 0.8390202702702703,
+      "auroc": 0.9164104330564868
+    }
+  ],
+  "mcc_mean": 0.6748565501647446,
+  "mcc_sd_sample": 0.00313894001658488,
+  "mcc_min": 0.6720864633284039,
+  "mcc_max": 0.6782659227599677,
+  "accuracy_mean": 0.8371621621621621,
+  "auroc_mean": 0.9169784651154014,
+  "pairwise": [
+    {
+      "a": "tuned_test",
+      "b": "tuned_test_s1",
+      "prediction_agreement": 0.9444256756756757
+    },
+    {
+      "a": "tuned_test",
+      "b": "tuned_test_s2",
+      "prediction_agreement": 0.9435810810810811
+    },
+    {
+      "a": "tuned_test_s1",
+      "b": "tuned_test_s2",
+      "prediction_agreement": 0.9494932432432432
+    }
+  ],
+  "note": "Few seeds: the SD is a rough indication of training variability, not a precise estimate."
+}

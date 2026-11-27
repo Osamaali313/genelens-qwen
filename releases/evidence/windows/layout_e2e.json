@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-11-27T01:11:35.480Z",
+  "electron": "45.5.0",
+  "platform": "win32-x64",
+  "results": [
+    {
+      "name": "normal-1280x820: page viewport fills the real window (frame 14x62px)",
+      "ok": true,
+      "detail": "window 1280x820, inner 1266x758, dpr 1.25"
+    },
+    {
+      "name": "normal-1280x820: #root equals the viewport",
+      "ok": true,
+      "detail": "{\"w\":1266,\"h\":758,\"x\":0,\"y\":0}"
+    },
+    {
+      "name": "normal-1280x820: no document overflow or scrollbars",
+      "ok": true,
+      "detail": "scroll 1266x758 vs 1266x758"
+    },
+    {
+      "name": "normal-1280x820: header, sidebar, panel and input bar are not clipped",
+      "ok": true,
+      "detail": "all inside the viewport"
+    },
+    {
+      "name": "minimum-980x640: page viewport fills the real window (frame 14x62px)",
+      "ok": true,
+      "detail": "window 981x640, inner 967x578, dpr 1.25"
+    },
+    {
+      "name": "minimum-980x640: #root equals the viewport",
+      "ok": true,
+      "detail": "{\"w\":967,\"h\":578,\"x\":0,\"y\":0}"
+    },
+    {
+      "name": "minimum-980x640: no document overflow or scrollbars",
+      "ok": true,
+      "detail": "scroll 967x578 vs 967x578"
+    },
+    {
+      "name": "minimum-980x640: header, sidebar, panel and input bar are not clipped",
+      "ok": true,
+      "detail": "all inside the viewport"
+    },
+    {
+      "name": "maximized: page viewport fills the real window (frame 14x63px)",
+      "ok": true,
+      "detail": "window 1550x830, inner 1536x767, dpr 1.25"
+    },
+    {
+      "name": "maximized: #root equals the viewport",
+      "ok": true,
+      "detail": "{\"w\":1536,\"h\":767,\"x\":0,\"y\":0}"
+    },
+    {
+      "name": "maximized: no document overflow or scrollbars",
+      "ok": true,
+      "detail": "scroll 1536x767 vs 1536x767"
+    },
+    {
+      "name": "maximized: header, sidebar, panel and input bar are not clipped",
+      "ok": true,
+      "detail": "all inside the viewport"
+    },
+    {
+      "name": "restored-1280x820: page viewport fills the real window (frame 14x62px)",
+      "ok": true,
+      "detail": "window 1280x820, inner 1266x758, dpr 1.25"
+    },
+    {
+      "name": "restored-1280x820: #root equals the viewport",
+      "ok": true,
+      "detail": "{\"w\":1266,\"h\":758,\"x\":0,\"y\":0}"
+    },
+    {
+      "name": "restored-1280x820: no document overflow or scrollbars",
+      "ok": true,
+      "detail": "scroll 1266x758 vs 1266x758"
+    },
+    {
+      "name": "restored-1280x820: header, sidebar, panel and input bar are not clipped",
+      "ok": true,
+      "detail": "all inside the viewport"
+    },
+    {
+      "name": "wide-1600x1000: page viewport fills the real window (frame 14x62px)",
+      "ok": true,
+      "detail": "window 1600x1000, inner 1586x938, dpr 1.25"
+    },
+    {
+      "name": "wide-1600x1000: #root equals the viewport",
+      "ok": true,
+      "detail": "{\"w\":1586,\"h\":938,\"x\":0,\"y\":0}"
+    },
+    {
+      "name": "wide-1600x1000: no document overflow or scrollbars",
+      "ok": true,
+      "detail": "scroll 1586x938 vs 1586x938"
+    },
+    {
+      "name": "wide-1600x1000: header, sidebar, panel and input bar are not clipped",
+      "ok": true,
+      "detail": "all inside the viewport"
+    },
+    {
+      "name": "minimum size, Batch view: no overflow or clipping",
+      "ok": true,
+      "detail": "inner 967x578 innerOverflowX 0"
+    },
+    {
+      "name": "minimum size, Scan view: no overflow or clipping",
+      "ok": true,
+      "detail": "inner 967x578 innerOverflowX 0"
+    },
+    {
+      "name": "minimum size, Models view: no overflow or clipping",
+      "ok": true,
+      "detail": "inner 967x578 innerOverflowX 0"
+    },
+    {
+      "name": "minimum size, Benchmarks view: no overflow or clipping",
+      "ok": true,
+      "detail": "inner 967x578 innerOverflowX 0"
+    }
+  ],
+  "passed": true
+}

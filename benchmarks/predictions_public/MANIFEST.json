@@ -1,0 +1,491 @@
+{
+  "hash": "sha256 of the sequence string, first 32 hex chars",
+  "files": [
+    {
+      "file": "gguf/gguf_F16_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "3a99153538fca82c5bfdf356d00e6783f51a10900e60c51b5e5354abc8330723"
+    },
+    {
+      "file": "gguf/gguf_Q4_K_M_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "21f3d37039f1084cefb80f9f5ec9c4524e75e79b126a6f32e604bd032b663012"
+    },
+    {
+      "file": "gguf/gguf_Q5_K_M_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "69329c331aa92981930d3c03fa98334213a1dcd016f06c55f0cb1452c53456ca"
+    },
+    {
+      "file": "gguf/gguf_Q6_K_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "483a48898b630597f18120826735d5745597254adec2f639ba3b8080dce146d6"
+    },
+    {
+      "file": "gguf/gguf_Q8_0_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "bfc723544a5fbbce8be639f70ea95960e0d3063360588bbb9128ad4933a6440f"
+    },
+    {
+      "file": "gguf_dev/gguf_F16_dev_predictions.csv",
+      "rows": 1000,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "ce00ef6b1c313b11996e8aedb3f23043d33bf2df901f7215b23e2d5d6dd77f44"
+    },
+    {
+      "file": "gguf_dev/gguf_Q4_K_M_dev_predictions.csv",
+      "rows": 1000,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "f9476f86f0361570f83b3ca93fe7ebfcbd22b047c8c152d26f6a65cd1813d208"
+    },
+    {
+      "file": "gguf_dev/gguf_Q5_K_M_dev_predictions.csv",
+      "rows": 1000,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "b981b54f5d75ba894fe5fc3d963e30d468c8e3dcaf2617bf6c5f8cb972bd5966"
+    },
+    {
+      "file": "gguf_dev/gguf_Q6_K_dev_predictions.csv",
+      "rows": 1000,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "5ddd076afa6877353574cb7de1d9bc44fca530997995ea7fcd433495adf024c8"
+    },
+    {
+      "file": "gguf_dev/gguf_Q8_0_dev_predictions.csv",
+      "rows": 1000,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "da99eb7480ac282ccf9c5c49b7b83d52ca037d8aa3f0e08a85881e560e591ec9"
+    },
+    {
+      "file": "hf/base_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "9946e6874472212657994b607ba5eec002b008af7f14a69f239350426355ee09"
+    },
+    {
+      "file": "hf/tuned_raw_a100_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "c95604a85a57bf373b0d88723c1548b877507a1f7cbebfacb9f14cd0e4abd5be"
+    },
+    {
+      "file": "hf/tuned_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "3eafb23f2afc7b42029d5f209d4ac606a52f41d6cf4122ed32b279e7b4c5b23e"
+    },
+    {
+      "file": "hf/tuned_test_s1_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "f6c9d341522319ece77837d80186715613fb22c63f2508e837f7e1e4d0d92797"
+    },
+    {
+      "file": "hf/tuned_test_s2_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "586745dc0f4a14b5e0de09b8a65ed2f54ab52225f40dbd93537b4e1c70e562d7"
+    },
+    {
+      "file": "hf/tuned_v2_test_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "5f88ebbdb00c673077e167a8eefab708c6bb37c1c9a7a40900f6c3ec064c1e13"
+    },
+    {
+      "file": "hf/tuned_v2_test_s1_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "30ca04a3fbfca9469c2279a16b12cae524be3a58cf7217936c880f86c514a198"
+    },
+    {
+      "file": "hf/tuned_v2_test_s2_predictions.csv",
+      "rows": 5920,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "z",
+        "p1",
+        "pred"
+      ],
+      "source_sha256": "1f9608cbba5d05c7cb01902c099bc73f732d9a7cd04408dcaa788c4d4da97ef7"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H3K14ac_predictions.csv",
+      "rows": 3305,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "d0c3dc1ea295408e52f3065f8c92e230e38a684fd90ca04cb9917372d1fdcfad"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H3K36me3_predictions.csv",
+      "rows": 3488,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "62e3b28cdf32cc1d3c16269c76050864aedeba88f211956e5e782cf20765dcd6"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H3K4me1_predictions.csv",
+      "rows": 3168,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "34d7b4acc75290197906e4eb4ac77f4ab2af40270e630ebcaf00050c51e5b350"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H3K4me2_predictions.csv",
+      "rows": 3069,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "5243385697733a0aa436c036f1aa1908e717df1158e96dfdf6d52c1c9980f824"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H3K4me3_predictions.csv",
+      "rows": 3680,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "ab69789b9d761c49c89ad2083aa6bc8345c7419b6fe54431c0a8abdaaa240111"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H3K79me3_predictions.csv",
+      "rows": 2884,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "6bd95f11970f0c2555309f974ceeadab29039f214d61f7a82edfb97cfe9e8592"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H3K9ac_predictions.csv",
+      "rows": 2779,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "acd4acf5fff11507c5bd986780080d61b56265743bc86c265205dafc46b5d052"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H3_predictions.csv",
+      "rows": 1497,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "b54ba4dfef86d5b9d8bdf0106728a10e9ceb1d0d2ff0110ca0ee5d89f87b1484"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H4_predictions.csv",
+      "rows": 1461,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "91711d17aa1eead3cc3b780f48cf018841e60757440504f3f06ba14785c4bb96"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_emp_H4ac_predictions.csv",
+      "rows": 3410,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "668a6f8dca0d0faed1715b0caf1dd4d049d769dbfdec037f53c4d170a0f346f0"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_human_tf_0_predictions.csv",
+      "rows": 1000,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "bb73d4e9dd220cc8c2ea6a691dea8253c8780174ab6753eb143e0c6afa353e0c"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_human_tf_1_predictions.csv",
+      "rows": 1000,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "5e7994c0164a36468669f6beaa2c8431c7c32f72efca82ebad4b024b9795b3b4"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_human_tf_2_predictions.csv",
+      "rows": 999,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "6fe9d4bf85cc77d7f19baa741644deada168e31c4ad1a6190bfa8d71b21cc0a9"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_human_tf_3_predictions.csv",
+      "rows": 1000,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "4c196252daf91526043702892352d6ce07c07633da1a2fc994d3fd3e56a881f9"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_human_tf_4_predictions.csv",
+      "rows": 985,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "cebc1ac75dc13e0e11ed9f59fe74b30de79843fc9f15d99ab18eee35fc4e3777"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_mouse_0_predictions.csv",
+      "rows": 810,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "9a7d6d7b1a54e51e6a5a4397ab679127fcce1a9de812740cfe330913078fc825"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_mouse_1_predictions.csv",
+      "rows": 6745,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "ef2f81ee2d9e9ffedded49cb662316be7f8b916718cc451c5a133f03f4e66c97"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_mouse_2_predictions.csv",
+      "rows": 328,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "f14cc565056c16614571e259425f698e4b6100034aea954d73892873b6e5a373"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_mouse_3_predictions.csv",
+      "rows": 239,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "cb7c5b5c726c7cef755772e4c6986d412b5e4f754ddd2689ccdfa568a4bb31e6"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_mouse_4_predictions.csv",
+      "rows": 1883,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "bc97cd18abe01c3fb83377e3999bb9a024ddd6ee22723a7b0f0b6ee7407d135d"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_prom_300_all_predictions.csv",
+      "rows": 5918,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "51e12eba940ec40c68582440742d4400d7b68a6d79277351b6c1206b1e22cde8"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_prom_300_notata_predictions.csv",
+      "rows": 5303,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "c4d40337a76b63cc45b02fd3aaceb2c7d9127a9f3141cf46455f65eea2dfd36e"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_prom_300_tata_predictions.csv",
+      "rows": 612,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "8a3d3d08dc9864685db16f1e93d0c885cf3f1e7cd0a27aad99b042e91cd55e76"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_prom_core_all_predictions.csv",
+      "rows": 5903,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "965a536b55592a0b3d488c966cab7004178a832f533dc39edb070104d9aa80f6"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_prom_core_notata_predictions.csv",
+      "rows": 5304,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "2bac2cca542fdc483adb935ecf32dc2874a37ecddf82eb15075c7d707e163452"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_prom_core_tata_predictions.csv",
+      "rows": 611,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "39aad4d1470204baec3e4bd4e91c675e7878d9f4ba272f879e12e3e87817696d"
+    },
+    {
+      "file": "multi/baseline_kmer_dev_splice_reconstructed_predictions.csv",
+      "rows": 4512,
+      "columns": [
+        "seq_sha256",
+        "label",
+        "pred"
+      ],
+      "source_sha256": "67988e28393bfeb198581c12b79892ba36ccfb365736c0940fd87dc67e24aff7"
+    }
+  ]
+}

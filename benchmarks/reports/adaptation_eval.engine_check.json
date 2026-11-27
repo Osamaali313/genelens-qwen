@@ -1,0 +1,446 @@
+{
+  "generatedBy": "desktop/scripts/adapt-engine-check.mjs",
+  "generatedAt": "2026-11-26T19:43:53.534Z",
+  "engine": {
+    "binary": "desktop\\resources\\llama\\win32-x64\\llama-server.exe",
+    "model": "genelens-qwen3-4b-promoter-Q5_K_M.gguf",
+    "flags": "-c 8192 -np 2 -cram 0 --no-webui -ngl 99",
+    "threads": 4
+  },
+  "note": "z_engine = logit(p1) clamped to +-15, p1 from the same /completion request as the app; z_stored = HF bf16 logit('1') - logit('0') from dev_predictions_tuned.csv. Stored z values are bf16-rounded (steps of 0.125 near 2-4), and the GGUF is Q5_K_M, so small differences are expected.",
+  "n": 60,
+  "scoredByImport": 60,
+  "failed": 0,
+  "secondsTotal": 286.078,
+  "secondsPerRow": 4.767966666666666,
+  "maxAbsDz": 0.20700066087450253,
+  "meanAbsDz": 0.08099568262465447,
+  "medianAbsDz": 0.07328797335743387,
+  "meanDz": -0.018734754476888025,
+  "pearson": 0.9996009091850953,
+  "spearman": 0.9992913176098936,
+  "signAgreement": 1,
+  "fractionAbsDzUnder0_5": 1,
+  "rows": [
+    {
+      "h": "c7d13fc8255de2f5",
+      "label": 0,
+      "zStored": -1.875,
+      "zEngine": -1.9448,
+      "dz": -0.0698
+    },
+    {
+      "h": "934d59ef978c5425",
+      "label": 0,
+      "zStored": -2.625,
+      "zEngine": -2.7056,
+      "dz": -0.0806
+    },
+    {
+      "h": "1931bdf2fd345a60",
+      "label": 0,
+      "zStored": -3.625,
+      "zEngine": -3.5416,
+      "dz": 0.0834
+    },
+    {
+      "h": "03999862872d0d0f",
+      "label": 0,
+      "zStored": -4,
+      "zEngine": -3.829,
+      "dz": 0.171
+    },
+    {
+      "h": "4ddb68fea0058378",
+      "label": 0,
+      "zStored": 1.375,
+      "zEngine": 1.4937,
+      "dz": 0.1187
+    },
+    {
+      "h": "93437f74890cc78d",
+      "label": 0,
+      "zStored": -4,
+      "zEngine": -4.1305,
+      "dz": -0.1305
+    },
+    {
+      "h": "2ce3e33f66d5ddf3",
+      "label": 0,
+      "zStored": -2.75,
+      "zEngine": -2.6976,
+      "dz": 0.0524
+    },
+    {
+      "h": "2134c1951c959b26",
+      "label": 0,
+      "zStored": -1.125,
+      "zEngine": -1.1389,
+      "dz": -0.0139
+    },
+    {
+      "h": "5ee7a680a373b626",
+      "label": 0,
+      "zStored": -3.125,
+      "zEngine": -3.019,
+      "dz": 0.106
+    },
+    {
+      "h": "d66fe55b188e56c0",
+      "label": 0,
+      "zStored": -4.75,
+      "zEngine": -4.7239,
+      "dz": 0.0261
+    },
+    {
+      "h": "be9300ba6806beaa",
+      "label": 0,
+      "zStored": 0.625,
+      "zEngine": 0.6889,
+      "dz": 0.0639
+    },
+    {
+      "h": "7448634345aada37",
+      "label": 0,
+      "zStored": -4.25,
+      "zEngine": -4.2739,
+      "dz": -0.0239
+    },
+    {
+      "h": "e44ec9ef1d9d0765",
+      "label": 0,
+      "zStored": -2.25,
+      "zEngine": -2.094,
+      "dz": 0.156
+    },
+    {
+      "h": "aa87acfbbbfb9916",
+      "label": 0,
+      "zStored": -0.25,
+      "zEngine": -0.4205,
+      "dz": -0.1705
+    },
+    {
+      "h": "4e6f58c831e6f094",
+      "label": 0,
+      "zStored": -4.75,
+      "zEngine": -4.7544,
+      "dz": -0.0044
+    },
+    {
+      "h": "311cd2d7543969ac",
+      "label": 0,
+      "zStored": -5.375,
+      "zEngine": -5.2781,
+      "dz": 0.0969
+    },
+    {
+      "h": "390ea4db012b6183",
+      "label": 0,
+      "zStored": -3.625,
+      "zEngine": -3.5878,
+      "dz": 0.0372
+    },
+    {
+      "h": "cea4478c7e4e1ba6",
+      "label": 0,
+      "zStored": -1.125,
+      "zEngine": -1.1594,
+      "dz": -0.0344
+    },
+    {
+      "h": "992115976bcfb90e",
+      "label": 0,
+      "zStored": -4.375,
+      "zEngine": -4.3854,
+      "dz": -0.0104
+    },
+    {
+      "h": "d87d8e25712896f8",
+      "label": 0,
+      "zStored": -1.25,
+      "zEngine": -1.3637,
+      "dz": -0.1137
+    },
+    {
+      "h": "aef4ccd91e873ae2",
+      "label": 0,
+      "zStored": -3,
+      "zEngine": -2.8396,
+      "dz": 0.1604
+    },
+    {
+      "h": "2fddd60b516cb09d",
+      "label": 0,
+      "zStored": 0,
+      "zEngine": -0.0779,
+      "dz": -0.0779
+    },
+    {
+      "h": "4d282e66d8e67dfb",
+      "label": 0,
+      "zStored": -3.25,
+      "zEngine": -3.1846,
+      "dz": 0.0654
+    },
+    {
+      "h": "40ff082722878c2f",
+      "label": 0,
+      "zStored": -5,
+      "zEngine": -4.8795,
+      "dz": 0.1205
+    },
+    {
+      "h": "8b217832fcd7f4b6",
+      "label": 0,
+      "zStored": -2.875,
+      "zEngine": -2.8753,
+      "dz": -0.0003
+    },
+    {
+      "h": "32a618ce75c566f5",
+      "label": 0,
+      "zStored": -5,
+      "zEngine": -4.9631,
+      "dz": 0.0369
+    },
+    {
+      "h": "84e62ae1a4a688e1",
+      "label": 0,
+      "zStored": -0.125,
+      "zEngine": -0.1469,
+      "dz": -0.0219
+    },
+    {
+      "h": "5679f54bfdeb6d2c",
+      "label": 0,
+      "zStored": -3.25,
+      "zEngine": -3.2092,
+      "dz": 0.0408
+    },
+    {
+      "h": "be19ef4c98b79aa0",
+      "label": 0,
+      "zStored": 0.25,
+      "zEngine": 0.1844,
+      "dz": -0.0656
+    },
+    {
+      "h": "c18e0a1455c04517",
+      "label": 0,
+      "zStored": 1.125,
+      "zEngine": 1.0944,
+      "dz": -0.0306
+    },
+    {
+      "h": "304b97e66585b48f",
+      "label": 1,
+      "zStored": 1,
+      "zEngine": 0.9163,
+      "dz": -0.0837
+    },
+    {
+      "h": "fc5ce59083f8f5f5",
+      "label": 1,
+      "zStored": 0.125,
+      "zEngine": 0.0032,
+      "dz": -0.1218
+    },
+    {
+      "h": "2796127cd9b37c82",
+      "label": 1,
+      "zStored": 0.625,
+      "zEngine": 0.5339,
+      "dz": -0.0911
+    },
+    {
+      "h": "0b749ee5c80f3e88",
+      "label": 1,
+      "zStored": -3.75,
+      "zEngine": -3.7426,
+      "dz": 0.0074
+    },
+    {
+      "h": "b531ecee7184dcd4",
+      "label": 1,
+      "zStored": 3.875,
+      "zEngine": 3.759,
+      "dz": -0.116
+    },
+    {
+      "h": "9e40ebbcae8bf38c",
+      "label": 1,
+      "zStored": 4.5,
+      "zEngine": 4.5483,
+      "dz": 0.0483
+    },
+    {
+      "h": "9f95d435dcb3e453",
+      "label": 1,
+      "zStored": 0.5,
+      "zEngine": 0.6185,
+      "dz": 0.1185
+    },
+    {
+      "h": "7e303e9ea4d3a0ef",
+      "label": 1,
+      "zStored": -2.25,
+      "zEngine": -2.2753,
+      "dz": -0.0253
+    },
+    {
+      "h": "ac0036a2a532b6d3",
+      "label": 1,
+      "zStored": -3,
+      "zEngine": -3.1819,
+      "dz": -0.1819
+    },
+    {
+      "h": "6bec5161a73b1642",
+      "label": 1,
+      "zStored": 2.875,
+      "zEngine": 2.9185,
+      "dz": 0.0435
+    },
+    {
+      "h": "21e132f13360f210",
+      "label": 1,
+      "zStored": 3,
+      "zEngine": 2.8347,
+      "dz": -0.1653
+    },
+    {
+      "h": "66b09d3687fbbf92",
+      "label": 1,
+      "zStored": 5.25,
+      "zEngine": 5.0888,
+      "dz": -0.1612
+    },
+    {
+      "h": "95d8187bd8e0155a",
+      "label": 1,
+      "zStored": 2.125,
+      "zEngine": 2.0261,
+      "dz": -0.0989
+    },
+    {
+      "h": "fe21e5d42fff6379",
+      "label": 1,
+      "zStored": -1,
+      "zEngine": -0.9833,
+      "dz": 0.0167
+    },
+    {
+      "h": "fd2862aa47a68b8d",
+      "label": 1,
+      "zStored": 3,
+      "zEngine": 3.05,
+      "dz": 0.05
+    },
+    {
+      "h": "da016735c9360cdf",
+      "label": 1,
+      "zStored": -0.75,
+      "zEngine": -0.923,
+      "dz": -0.173
+    },
+    {
+      "h": "825ee3fed28a23b0",
+      "label": 1,
+      "zStored": 3.375,
+      "zEngine": 3.3353,
+      "dz": -0.0397
+    },
+    {
+      "h": "62d8f53f59f2ed00",
+      "label": 1,
+      "zStored": 6.125,
+      "zEngine": 6.0332,
+      "dz": -0.0918
+    },
+    {
+      "h": "24ee68c3633d10b0",
+      "label": 1,
+      "zStored": 3.5,
+      "zEngine": 3.4274,
+      "dz": -0.0726
+    },
+    {
+      "h": "6fe11440fd8f90a9",
+      "label": 1,
+      "zStored": 3.375,
+      "zEngine": 3.3017,
+      "dz": -0.0733
+    },
+    {
+      "h": "138a93a0b99301c7",
+      "label": 1,
+      "zStored": 2.375,
+      "zEngine": 2.3299,
+      "dz": -0.0451
+    },
+    {
+      "h": "53bf24d9d2651efe",
+      "label": 1,
+      "zStored": 3.375,
+      "zEngine": 3.168,
+      "dz": -0.207
+    },
+    {
+      "h": "9f9ee0e809f39b59",
+      "label": 1,
+      "zStored": 2.375,
+      "zEngine": 2.459,
+      "dz": 0.084
+    },
+    {
+      "h": "012843539983780b",
+      "label": 1,
+      "zStored": 4.875,
+      "zEngine": 4.849,
+      "dz": -0.026
+    },
+    {
+      "h": "c94efad6cd511bf1",
+      "label": 1,
+      "zStored": 3.125,
+      "zEngine": 3.0964,
+      "dz": -0.0286
+    },
+    {
+      "h": "92abdada3cfb7c89",
+      "label": 1,
+      "zStored": 6.125,
+      "zEngine": 6.1766,
+      "dz": 0.0516
+    },
+    {
+      "h": "59917ddee0af68cb",
+      "label": 1,
+      "zStored": -1.5,
+      "zEngine": -1.6301,
+      "dz": -0.1301
+    },
+    {
+      "h": "4bbd5569e2437163",
+      "label": 1,
+      "zStored": -0.375,
+      "zEngine": -0.2628,
+      "dz": 0.1122
+    },
+    {
+      "h": "99e02dcf32b75bd0",
+      "label": 1,
+      "zStored": 3.75,
+      "zEngine": 3.6811,
+      "dz": -0.0689
+    },
+    {
+      "h": "304b10824073c433",
+      "label": 1,
+      "zStored": 2.375,
+      "zEngine": 2.2326,
+      "dz": -0.1424
+    }
+  ]
+}

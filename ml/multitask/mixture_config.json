@@ -1,0 +1,10 @@
+{
+  "seed": 3407,
+  "monitor_per_task": 60,
+  "tiers": {
+    "full":    {"epochs": 2, "caps": {"default": 6000, "prom_core_all": 30000, "group:epigenetic_yeast": 3000}},
+    "core":    {"epochs": 2, "caps": {"default": 6000, "prom_core_all": 30000, "group:epigenetic_yeast": 0}},
+    "reduced": {"epochs": 2, "caps": {"default": 3500, "prom_core_all": 20000, "group:epigenetic_yeast": 1500}},
+    "minimal": {"epochs": 1, "caps": {"default": 3500, "prom_core_all": 20000, "group:epigenetic_yeast": 1500}}
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-11-26T23:08:18.956Z",
+  "model": "genelens-qwen3-4b-promoter-v2-spaced-Q5_K_M.gguf",
+  "promptVersion": "genelens-prompt-v2-spaced",
+  "platform": "win32-x64",
+  "threads": 4,
+  "note": "dev rows only; CPU inference; other processes may have been running",
+  "metrics": {
+    "concurrencyMaxAbsDp": 0,
+    "promptVersion": "genelens-prompt-v2-spaced",
+    "perSlotContextTokens": 4096,
+    "maxLengthPrompts": {
+      "ACGT x500": {
+        "tokenizerTokens": 2040,
+        "tokensEvaluated": 2040,
+        "truncated": false
+      },
+      "poly-A 2000": {
+        "tokenizerTokens": 2040,
+        "tokensEvaluated": 2040,
+        "truncated": false
+      },
+      "N x2000": {
+        "tokenizerTokens": 2040,
+        "tokensEvaluated": 2040,
+        "truncated": false
+      },
+      "random 2000": {
+        "tokenizerTokens": 2040,
+        "tokensEvaluated": 2040,
+        "truncated": false
+      },
+      "GC repeat 2000": {
+        "tokenizerTokens": 2040,
+        "tokensEvaluated": 2040,
+        "truncated": false
+      }
+    },
+    "tokensFor70bpPrompt": 110,
+    "sustained": {
+      "requests": 150,
+      "errors": 0,
+      "medianMsFirstQuarter": 7192,
+      "medianMsLastQuarter": 7249,
+      "rssMb": [
+        4059,
+        4058,
+        4058,
+        4058,
+        4058,
+        4058,
+        4059
+      ]
+    },
+    "rssGrowthMbPerRequestSecondHalf": 0.02328125
+  },
+  "results": [
+    {
+      "name": "engine starts and becomes healthy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "request without API key is rejected",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "request with wrong API key is rejected",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "engine listens on 127.0.0.1 only (no LAN/any-address binding)",
+      "ok": true,
+      "detail": "127.0.0.1:64659"
+    },
+    {
+      "name": "scoring is deterministic (10 sequences x 3 repeats, identical p1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2-way concurrency does not flip any label",
+      "ok": true,
+      "detail": "max |dp|=0.00e+0 flips=0"
+    },
+    {
+      "name": "engine survives: invalid JSON body",
+      "ok": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "engine survives: empty JSON object",
+      "ok": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "engine survives: prompt of 20,000 characters (exceeds 2048-token context)",
+      "ok": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "engine survives: prompt of 400,000 characters",
+      "ok": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "engine survives: unicode / control characters in prompt",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "engine survives: negative n_predict and huge n_probs",
+      "ok": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "2000 bp maximum-length input scores: ACGT x500",
+      "ok": true,
+      "detail": "tokens=2040 evaluated=2040 p1=0.2514"
+    },
+    {
+      "name": "2000 bp maximum-length input fits one slot untruncated: ACGT x500",
+      "ok": true,
+      "detail": "tokens_evaluated=2040 of 4096 truncated=false"
+    },
+    {
+      "name": "2000 bp maximum-length input scores: poly-A 2000",
+      "ok": true,
+      "detail": "tokens=2040 evaluated=2040 p1=0.9935"
+    },
+    {
+      "name": "2000 bp maximum-length input fits one slot untruncated: poly-A 2000",
+      "ok": true,
+      "detail": "tokens_evaluated=2040 of 4096 truncated=false"
+    },
+    {
+      "name": "2000 bp maximum-length input scores: N x2000",
+      "ok": true,
+      "detail": "tokens=2040 evaluated=2040 p1=0.9963"
+    },
+    {
+      "name": "2000 bp maximum-length input fits one slot untruncated: N x2000",
+      "ok": true,
+      "detail": "tokens_evaluated=2040 of 4096 truncated=false"
+    },
+    {
+      "name": "2000 bp maximum-length input scores: random 2000",
+      "ok": true,
+      "detail": "tokens=2040 evaluated=2040 p1=0.0197"
+    },
+    {
+      "name": "2000 bp maximum-length input fits one slot untruncated: random 2000",
+      "ok": true,
+      "detail": "tokens_evaluated=2040 of 4096 truncated=false"
+    },
+    {
+      "name": "2000 bp maximum-length input scores: GC repeat 2000",
+      "ok": true,
+      "detail": "tokens=2040 evaluated=2040 p1=0.9942"
+    },
+    {
+      "name": "2000 bp maximum-length input fits one slot untruncated: GC repeat 2000",
+      "ok": true,
+      "detail": "tokens_evaluated=2040 of 4096 truncated=false"
+    },
+    {
+      "name": "20 aborted requests leave the engine healthy",
+      "ok": true,
+      "detail": "aborted=20"
+    },
+    {
+      "name": "sustained load: 150 requests, 0 errors",
+      "ok": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "latency does not degrade (last quarter median < 1.5x first quarter)",
+      "ok": true,
+      "detail": "7192 ms -> 7249 ms"
+    },
+    {
+      "name": "memory is bounded (second-half growth < 0.3 MB per request, i.e. no leak)",
+      "ok": true,
+      "detail": "4058 MB -> 4059 MB (0.02 MB/request)"
+    },
+    {
+      "name": "scoring after the whole run is identical to the start (no state drift)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "requests to a killed engine fail fast (< 5 s), they do not hang",
+      "ok": true,
+      "detail": "2 ms"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "gene": "SOX2",
+  "kind": "tss",
+  "loc": "3:181711891-181711960(1)",
+  "seq": "AACCCATTTATTCCCTGACAGCCCCCGTCACATGGATGGTTGTCTATTAACTTGTTCAAAAAAGTATCAG",
+  "len": 70,
+  "shared_24mers": 0,
+  "has_N": false
+ },
+ {
+  "gene": "SOX2",
+  "kind": "body",
+  "loc": "3:181714925-181714994(1)",
+  "seq": "ATGCAAAGTGTTCATCTGCTGGGTGGGTGTTTGGATTACTCTGGCCCTGCTATTGTCTGAGAGGAAACAA",
+  "len": 70,
+  "shared_24mers": 0,
+  "has_N": false
+ },
+ {
+  "gene": "FOXP2",
+  "kind": "tss",
+  "loc": "7:114414781-114414850(1)",
+  "seq": "TGTCCTAATAAGGGAAGCAAGAAGTGTATTTATCACAGACATGAAAGCTAACCGAGGACTTGAGAGACTC",
+  "len": 70,
+  "shared_24mers": 0,
+  "has_N": false
+ },
+ {
+  "gene": "FOXP2",
+  "kind": "body",
+  "loc": "7:114417815-114417884(1)",
+  "seq": "TTTAGAAACTGACAAATGCATGCATTTTTGGTATTTTCTTATAGCATTCTTACACTTGGAAATGATACTA",
+  "len": 70,
+  "shared_24mers": 0,
+  "has_N": false
+ }
+]

@@ -1,0 +1,66 @@
+{
+  "derivedFrom": [
+    "engine_eval_speed_run1_raw_a.json",
+    "engine_eval_speed_v2spaced_a.json",
+    "engine_eval_speed_run1_raw_b.json",
+    "engine_eval_speed_v2spaced_b.json"
+  ],
+  "method": "same 100 stratified dev rows, same flags as the app (-c 8192 -np 2 -cram 0, 4 threads, CPU), run order run1(a) v2(a) run1(b) v2(b) back to back; msPerSeq = wall time / 100 at 2 concurrent requests. The machine was SHARED with other agents, so absolute times vary between runs by up to 1.5x; only the ratios of adjacent runs are meaningful.",
+  "runs": {
+    "run1_a": {
+      "file": "engine_eval_speed_run1_raw_a.json",
+      "model": "genelens-qwen3-4b-promoter-Q5_K_M.gguf",
+      "modelSha256": "f0ce6b8f280f54d4ae459fbafd368db0ebdb8f3a0ddf0584831c001e3dca0f48",
+      "promptVersion": "genelens-prompt-v2-raw",
+      "n": 100,
+      "msPerSeq": 4132.260751,
+      "medianLatencyMs": 8106,
+      "promptTokensMedian": 77,
+      "generatedAt": "2026-11-26T22:09:43.409Z"
+    },
+    "v2_a": {
+      "file": "engine_eval_speed_v2spaced_a.json",
+      "model": "genelens-qwen3-4b-promoter-v2-spaced-Q5_K_M.gguf",
+      "modelSha256": "7a74b48ad784b129de5616b399591d0836bdec7740c203e34e1fa3a49e698038",
+      "promptVersion": "genelens-prompt-v2-spaced",
+      "n": 100,
+      "msPerSeq": 4575.222993,
+      "medianLatencyMs": 9195,
+      "promptTokensMedian": 110,
+      "generatedAt": "2026-11-26T22:17:48.195Z"
+    },
+    "run1_b": {
+      "file": "engine_eval_speed_run1_raw_b.json",
+      "model": "genelens-qwen3-4b-promoter-Q5_K_M.gguf",
+      "modelSha256": "f0ce6b8f280f54d4ae459fbafd368db0ebdb8f3a0ddf0584831c001e3dca0f48",
+      "promptVersion": "genelens-prompt-v2-raw",
+      "n": 100,
+      "msPerSeq": 2833.401365,
+      "medianLatencyMs": 5485,
+      "promptTokensMedian": 77,
+      "generatedAt": "2026-11-26T22:22:58.533Z"
+    },
+    "v2_b": {
+      "file": "engine_eval_speed_v2spaced_b.json",
+      "model": "genelens-qwen3-4b-promoter-v2-spaced-Q5_K_M.gguf",
+      "modelSha256": "7a74b48ad784b129de5616b399591d0836bdec7740c203e34e1fa3a49e698038",
+      "promptVersion": "genelens-prompt-v2-spaced",
+      "n": 100,
+      "msPerSeq": 3846.2998219999995,
+      "medianLatencyMs": 7554,
+      "promptTokensMedian": 110,
+      "generatedAt": "2026-11-26T22:29:42.693Z"
+    }
+  },
+  "ratioV2OverRun1": {
+    "adjacentPairA": 1.1071961012849454,
+    "adjacentPairB": 1.3574849894236567,
+    "meanOfMeans": 1.209005357244635
+  },
+  "meanMsPerSeq": {
+    "run1": 3482.8310579999998,
+    "v2": 4210.7614075
+  },
+  "promptTokenRatio": 1.4285714285714286,
+  "generatedAt": "2026-11-26T23:03:52.899Z"
+}

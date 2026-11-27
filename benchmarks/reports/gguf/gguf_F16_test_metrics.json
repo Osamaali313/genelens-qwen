@@ -1,0 +1,34 @@
+{
+  "name": "gguf_F16_test",
+  "gguf": "/content/gguf/genelens-qwen3-4b-promoter-F16.gguf",
+  "gguf_bytes": 8051280576,
+  "split": "test",
+  "n": 5920,
+  "seconds_total": 665.5,
+  "ms_per_seq": 112.42,
+  "metrics": {
+    "n": 5920,
+    "mcc": 0.6727413171162929,
+    "accuracy": 0.8361486486486487,
+    "balanced_accuracy": 0.8361949320301829,
+    "macro_f1": 0.8361124353628175,
+    "f1_class0": 0.8385486018641811,
+    "f1_class1": 0.8336762688614541,
+    "precision": 0.8488128491620112,
+    "recall": 0.8190700808625337,
+    "confusion": {
+      "tn": 2519,
+      "fp": 433,
+      "fn": 537,
+      "tp": 2431
+    },
+    "auroc": 0.916315586673387,
+    "auprc": 0.9182279039846089
+  },
+  "parity_vs_hf": {
+    "prediction_agreement": 0.9927364864864865,
+    "z_pearson": 0.9997937238872441,
+    "max_abs_dz": 0.20124815914728433,
+    "hf_mcc": 0.6720864633284039
+  }
+}

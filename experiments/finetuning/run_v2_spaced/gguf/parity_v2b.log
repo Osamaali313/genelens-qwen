@@ -1,0 +1,2 @@
+{"name": "gguf_v2_Q5_K_M_dev", "n": 300, "ms_per_seq": 1268.48} {'mcc': 0.7303, 'accuracy': 0.8667, 'balanced_accuracy': 0.8651, 'macro_f1': 0.8651, 'f1_class0': 0.8507, 'f1_class1': 0.8795, 'precision': 0.8795, 'recall': 0.8795, 'auroc': 0.9429, 'auprc': 0.9552} {'prediction_agreement': 0.9866666666666667, 'z_pearson': 0.9994177808383734, 'max_abs_dz': 0.3666533972240096, 'hf_mcc': 0.7043968398640355}
+PARITY2_DONE rc=0

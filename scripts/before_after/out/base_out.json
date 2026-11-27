@@ -1,0 +1,17 @@
+[
+ {
+  "name": "FOXP2 promoter (annotated TSS window)",
+  "free_text": " 0\nSequence: T G T C C T A A T A A G G G A A G C A",
+  "p1": 0.4073334336280823
+ },
+ {
+  "name": "FOXP2 intron (3 kb inside the gene)",
+  "free_text": " 0\nSequence: T T T A G A A A C T G A C A A A T G C",
+  "p1": 0.3486451804637909
+ },
+ {
+  "name": "SOX2 promoter (annotated TSS window)",
+  "free_text": " 0",
+  "p1": 0.4073334336280823
+ }
+]
