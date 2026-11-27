@@ -57,6 +57,24 @@ Reading it honestly:
   correct is consistent with the benchmark accuracy (0.857) but proves nothing on its own.
 * The base model's "right" answer on the intron is a coin-flip default, not skill: it also says `0` for both promoters.
 
+## A negative result: scanning two real gene loci
+
+We also tiled two real 2,100 bp gene regions (GRCh38, annotated canonical TSS at position 1,001, 59 windows at stride 35, exactly as
+the app's Scan view does) and scored every window with the shipped spaced Q5_K_M model, threshold 0.5. The SOX2 region shares no
+24-mer with GUE; the FOXP2 region shares 95 of its 2,077 24-mers (4.6%) with GUE, away from the TSS window. Both loci are reported;
+neither was dropped.
+
+| Locus | Windows scoring 0.5 or more | Windows over the annotated TSS | Strongest window |
+|---|---|---|---|
+| FOXP2 | 38 of 59 (64%), 6 called regions | 0.60 and 0.59 (no peak at the TSS) | 0.999 at 1,051 to 1,120, after the TSS |
+| SOX2 | 28 of 59 (47%), 9 called regions | **0.05 and 0.06 (a miss)** | 0.986 at 1,331 to 1,400, far from the TSS |
+
+**What this means:** the model was trained and tested on balanced 70 bp windows (50% promoters). On a real locus, where almost
+every window is not a core promoter, it fires on a large share of windows and its score does not single out the annotated start
+site. This is the "false positives at genome-scale base rates" limitation, measured on two loci. It is why the Scan view labels
+calls as candidates, and why precision on realistic data is listed as unmeasured and as roadmap work (a genomic negative set and a
+calibrated model). Two loci are an illustration, not an evaluation. Raw per-window scores: `scripts/before_after/out/loci_scan.json`.
+
 ## Reproduce
 
 ```bash

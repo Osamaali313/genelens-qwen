@@ -457,7 +457,7 @@ turned out to be test-automation viewport emulation. See `docs/TESTING.md` and `
 |---|---|---|
 | In-distribution benchmark | Scores measure this benchmark, not new loci or species | Reported, with the overlap analysis; no generalisation claim |
 | Scores are not calibrated probabilities | A softmax over two tokens | Labelled as a preference score everywhere; optional local calibration |
-| Balanced 70 bp windows only | At genome-scale base rates expect many false positives | The Scan view says so on screen |
+| Balanced 70 bp windows only | At genome-scale base rates expect many false positives. Measured on two real 2,100 bp gene loci: 64% (FOXP2) and 47% (SOX2) of windows scored 0.5 or more, and the SOX2 start-site windows scored 0.05 ([`docs/BEFORE_AFTER.md`](docs/BEFORE_AFTER.md)) | The Scan view says so on screen; calls are candidates, not annotations |
 | CPU speed | 3 to 6 s per window: a 100,000-window scan takes days | Cost is shown before every scan; GPU offload is on the roadmap |
 | Spaced model is off-distribution at other lengths | A 60 bp trimmed window scores MCC 0.455 vs 0.567 for raw | Out-of-distribution flag in the app; raw model supported |
 | Garbage input can be scored confidently | 2,000 N's scored 0.99 | The app flags N-containing and non-70 bp input |
